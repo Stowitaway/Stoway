@@ -113,6 +113,7 @@ function App() {
       const matchesSearch =
         !query ||
         listing.neighbourhood.toLowerCase().includes(query) ||
+        (listing.city ?? "").toLowerCase().includes(query) ||
         localizedText(listing.title, locale).toLowerCase().includes(query) ||
         localizedText(listing.description, locale).toLowerCase().includes(query);
       const matchesType = activeType === "all" || listing.type === activeType;

@@ -17,7 +17,7 @@ export default function ListingCard({
       <DSListingCard
         id={`listing-${listing.id}`}
         title={localizedText(listing.title, locale)}
-        neighbourhood={listing.neighbourhood}
+        neighbourhood={listing.neighbourhood ? `${listing.neighbourhood}, ${listing.city}` : listing.city}
         typeLabel={t(`roomTypes.${listing.type}`)}
         type={listing.type}
         size={listing.size}

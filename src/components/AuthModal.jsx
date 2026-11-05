@@ -19,7 +19,6 @@ export default function AuthModal({ onClose, onAuthenticated }) {
   const [passwordInvalid, setPasswordInvalid] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [error, setError] = useState("");
-  const [info, setInfo] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const handlePasswordChange = (e) => {
@@ -33,7 +32,6 @@ export default function AuthModal({ onClose, onAuthenticated }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-    setInfo("");
 
     if (mode === "signUp" && !acceptTerms) return;
 
@@ -52,7 +50,7 @@ export default function AuthModal({ onClose, onAuthenticated }) {
         setError(signUpError.message);
         return;
       }
-      setInfo(t("auth.checkEmail"));
+      onAuthenticated?.();
       return;
     }
 
@@ -121,7 +119,6 @@ export default function AuthModal({ onClose, onAuthenticated }) {
         )}
 
         {error && <p className="m-0" style={{ fontSize: "var(--text-sm)", color: "var(--status-danger)" }}>{error}</p>}
-        {info && <p className="m-0" style={{ fontSize: "var(--text-sm)", color: "var(--text-muted)" }}>{info}</p>}
 
         <Button type="submit" variant="primary" disabled={submitting || (mode === "signUp" && !acceptTerms)} block>
           {mode === "signIn" ? t("auth.logIn") : t("auth.signUp")}
@@ -133,7 +130,6 @@ export default function AuthModal({ onClose, onAuthenticated }) {
           onClick={() => {
             setMode((m) => (m === "signIn" ? "signUp" : "signIn"));
             setError("");
-            setInfo("");
             setPasswordInvalid(false);
           }}
         >

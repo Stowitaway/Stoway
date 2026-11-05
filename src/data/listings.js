@@ -4,31 +4,6 @@ export const ROOM_TYPES = [
   { value: "storage", icon: "door", tintClass: "bg-tint-storage" },
 ];
 
-export const NEIGHBOURHOODS = [
-  "Alfama",
-  "Baixa",
-  "Chiado",
-  "Belém",
-  "Alcântara",
-  "Graça",
-  "Príncipe Real",
-  "Campo de Ourique",
-  "Parque das Nações",
-  "Areeiro",
-  "Benfica",
-  "Arroios",
-  "Santos",
-  "Estrela",
-  "Lapa",
-  "Alvalade",
-  "Anjos",
-  "Santa Catarina",
-  "Bairro Alto",
-  "Marvila",
-  "Beato",
-  "Ajuda",
-];
-
 export function localizedText(field, locale) {
   if (typeof field === "string") return field;
   return field[locale] ?? field.en;

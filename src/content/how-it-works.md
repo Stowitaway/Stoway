@@ -8,7 +8,7 @@ Links to /legal#terms point to the Terms of Service page.
 
 # How it works
 
-Stoway connects people who have spare space in Lisbon with people who need somewhere to store their things.
+Stoway connects people who have spare space with people who need somewhere to store their things, in cities across Europe.
 
 ## If you need storage
 
@@ -56,7 +56,7 @@ Yes, at any time from Account settings. This deletes your listings, photos, favo
 
 # Como funciona
 
-A Stoway liga quem tem espaço livre em Lisboa a quem precisa de um sítio para guardar as suas coisas.
+A Stoway liga quem tem espaço livre a quem precisa de um sítio para guardar as suas coisas, em cidades por toda a Europa.
 
 ## Se precisa de arrumação
 
@@ -104,7 +104,7 @@ Sim, a qualquer momento nas Definições da conta. Isto apaga os seus anúncios,
 
 # So funktioniert's
 
-Stoway bringt Menschen mit freiem Platz in Lissabon mit Menschen zusammen, die einen Ort zum Lagern ihrer Sachen suchen.
+Stoway bringt Menschen mit freiem Platz mit Menschen zusammen, die einen Ort zum Lagern ihrer Sachen suchen, in Städten in ganz Europa.
 
 ## Wenn du Stauraum suchst
 
@@ -152,7 +152,7 @@ Ja, jederzeit in den Kontoeinstellungen. Dabei werden deine Inserate, Fotos, Fav
 
 # Come funziona
 
-Stoway mette in contatto chi ha spazio libero a Lisbona con chi cerca un posto dove depositare le proprie cose.
+Stoway mette in contatto chi ha spazio libero con chi cerca un posto dove depositare le proprie cose, in città di tutta Europa.
 
 ## Se cerchi uno spazio
 
@@ -200,7 +200,7 @@ Sì, in qualsiasi momento dalle Impostazioni account. Verranno eliminati annunci
 
 # Comment ça marche
 
-Stoway met en relation les personnes qui ont de l'espace libre à Lisbonne et celles qui cherchent où stocker leurs affaires.
+Stoway met en relation les personnes qui ont de l'espace libre et celles qui cherchent où stocker leurs affaires, dans des villes partout en Europe.
 
 ## Si vous cherchez un espace
 

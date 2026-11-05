@@ -54,7 +54,7 @@ export default function StowkeeperDashboard({ listings, onAddListing, onEditList
                   {localizedText(listing.title, locale)}
                 </h3>
                 <p className="m-0" style={{ fontSize: "var(--text-sm)", color: "var(--text-muted)" }}>
-                  {listing.neighbourhood} · {listing.size} m² · €{listing.price}{t("perMonth")}
+                  {listing.neighbourhood ? `${listing.neighbourhood}, ${listing.city}` : listing.city} · {listing.size} m² · €{listing.price}{t("perMonth")}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-2">

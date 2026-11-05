@@ -1,5 +1,6 @@
 import {
   config,
+  LngLatBounds,
   Map as MapLibreMap,
   Marker,
   NavigationControl,
@@ -28,6 +29,16 @@ function createPriceElement(price, isActive, isFavorite) {
   el.className = `sw-marker${isActive ? " sw-marker--active" : ""}${isFavorite ? " sw-marker--favorite" : ""}`;
   el.textContent = `€${price}`;
   return el;
+}
+
+// A listing's real geocoded lat/lng if it has one, otherwise a stable
+// jittered fallback point for legacy rows from before geocoding — covers
+// only the old fixed Lisbon neighbourhood list, so it quietly falls back to
+// Lisbon's centre for anything outside it (fine: new listings always geocode).
+function listingCoords(listing) {
+  return listing.lat != null && listing.lng != null
+    ? [listing.lat, listing.lng]
+    : jitterCoords(NEIGHBOURHOOD_COORDS[listing.neighbourhood] ?? LISBON_CENTER, listing.id);
 }
 
 function createPopupContent(title, neighbourhood, price, perMonth) {
@@ -70,13 +81,7 @@ export default function MapView({ listings, highlightedId, onMarkerClick, favori
 
     markersRef.current.forEach((marker) => marker.remove());
     markersRef.current = listings.map((listing) => {
-      const [lat, lng] =
-        listing.lat != null && listing.lng != null
-          ? [listing.lat, listing.lng]
-          : jitterCoords(
-              NEIGHBOURHOOD_COORDS[listing.neighbourhood] ?? LISBON_CENTER,
-              listing.id,
-            );
+      const [lat, lng] = listingCoords(listing);
       const isActive = listing.id === highlightedId;
       const isFavorite = favoriteIds?.has(listing.id) ?? false;
       const el = createPriceElement(listing.price, isActive, isFavorite);
@@ -85,7 +90,7 @@ export default function MapView({ listings, highlightedId, onMarkerClick, favori
       const popup = new Popup({ offset: 16 }).setDOMContent(
         createPopupContent(
           localizedText(listing.title, locale),
-          listing.neighbourhood,
+          listing.neighbourhood ? `${listing.neighbourhood}, ${listing.city}` : listing.city,
           listing.price,
           t("perMonth"),
         ),
@@ -98,6 +103,23 @@ export default function MapView({ listings, highlightedId, onMarkerClick, favori
       return marker;
     });
   }, [listings, highlightedId, favoriteIds, locale, t]);
+
+  // Fits the view to whatever's actually on the map instead of a fixed
+  // Lisbon center/zoom — kept on its own effect, keyed only on `listings`,
+  // so hovering a card (which changes highlightedId) doesn't re-zoom it.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || listings.length === 0) return;
+    const coords = listings.map((listing) => {
+      const [lat, lng] = listingCoords(listing);
+      return [lng, lat];
+    });
+    const bounds = coords.reduce(
+      (b, c) => b.extend(c),
+      new LngLatBounds(coords[0], coords[0]),
+    );
+    map.fitBounds(bounds, { padding: 60, maxZoom: 14, duration: 0 });
+  }, [listings]);
 
   return <div ref={containerRef} className="h-full w-full" />;
 }

@@ -96,7 +96,7 @@ export default function ListingDetailModal({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Tag icon="geo-alt-fill">{listing.neighbourhood}</Tag>
+            <Tag icon="geo-alt-fill">{listing.neighbourhood ? `${listing.neighbourhood}, ${listing.city}` : listing.city}</Tag>
             <Tag>{t(`roomTypes.${type?.value}`)}</Tag>
             <Tag>{listing.size} m²</Tag>
           </div>

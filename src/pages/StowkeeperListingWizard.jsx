@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import logo from "../assets/brand/stoway-logo-blue.png";
-import { NEIGHBOURHOODS, ROOM_TYPES, localizedText } from "../data/listings";
-import { fuzzLocation, geocodeAddress } from "../lib/geocode";
+import { ROOM_TYPES, localizedText } from "../data/listings";
+import { fuzzLocation, geocodeAddress, reverseGeocode } from "../lib/geocode";
 import { useLanguage } from "../i18n/LanguageContext";
 import { supabase } from "../lib/supabaseClient";
 import { navigate } from "../lib/navigation";
 import { Field, Input } from "../design-system/components/forms/Input";
-import { Select } from "../design-system/components/forms/Select";
 import { Textarea } from "../design-system/components/forms/Textarea";
 import { PhotoUploader } from "../design-system/components/forms/PhotoUploader";
 import { Button } from "../design-system/components/core/Button";
@@ -22,8 +21,10 @@ function formFromListing(listing) {
   if (!listing) {
     return {
       title: "",
+      city: "",
       address: "",
-      neighbourhood: NEIGHBOURHOODS[0],
+      neighbourhood: "",
+      country: "",
       type: ROOM_TYPES[0].value,
       size: "",
       price: "",
@@ -33,8 +34,10 @@ function formFromListing(listing) {
   }
   return {
     title: localizedText(listing.title, "en"),
+    city: listing.city ?? "",
     address: "",
     neighbourhood: listing.neighbourhood,
+    country: listing.country ?? "",
     type: listing.type,
     size: String(listing.size ?? ""),
     price: String(listing.price ?? ""),
@@ -102,13 +105,20 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
     try {
       let lat;
       let lng;
+      let neighbourhood = form.neighbourhood;
+      let city = form.city;
+      let country = form.country;
       if (!isEdit) {
-        const geocoded = await geocodeAddress(`${form.address}, ${form.neighbourhood}, Lisboa, Portugal`);
+        const geocoded = await geocodeAddress(`${form.address}, ${form.city}`);
         if (!geocoded) {
           setStepError(t("modal.addressNotFound"));
           setSubmitting(false);
           return;
         }
+        const place = await reverseGeocode(geocoded.lat, geocoded.lng);
+        neighbourhood = place.neighbourhood || form.city;
+        city = place.city || form.city;
+        country = place.country || "";
         ({ lat, lng } = fuzzLocation(geocoded));
       }
 
@@ -120,7 +130,9 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
       const payload = {
         title: form.title,
         description: form.description,
-        neighbourhood: form.neighbourhood,
+        neighbourhood,
+        city,
+        country,
         type: form.type,
         size: Number(form.size) || 0,
         price: Number(form.price) || 0,
@@ -229,19 +241,20 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
     !isEdit && {
       key: "location",
       icon: "geo-alt-fill",
-      validate: () => form.address.trim().length > 0,
+      validate: () => form.city.trim().length > 0 && form.address.trim().length > 0,
       render: () => (
         <div className="flex flex-col gap-4">
-          <Field label={t("modal.fieldNeighbourhood")}>
-            <Select value={form.neighbourhood} onChange={update("neighbourhood")}>
-              {NEIGHBOURHOODS.map((n) => (
-                <option key={n} value={n}>{n}</option>
-              ))}
-            </Select>
+          <Field label={t("modal.fieldCity")}>
+            <Input
+              autoFocus
+              type="text"
+              value={form.city}
+              onChange={update("city")}
+              placeholder={t("modal.cityPlaceholder")}
+            />
           </Field>
           <Field label={t("modal.fieldAddress")} hint={t("modal.addressPrivacyHint")}>
             <Input
-              autoFocus
               type="text"
               value={form.address}
               onChange={update("address")}
@@ -256,13 +269,14 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
       icon: "geo-alt-fill",
       validate: () => true,
       render: () => (
-        <Field label={t("modal.fieldNeighbourhood")}>
-          <Select value={form.neighbourhood} onChange={update("neighbourhood")}>
-            {NEIGHBOURHOODS.map((n) => (
-              <option key={n} value={n}>{n}</option>
-            ))}
-          </Select>
-        </Field>
+        <div className="flex flex-col gap-3">
+          <Field label={t("modal.fieldCity")}>
+            <Input type="text" value={form.city} disabled readOnly />
+          </Field>
+          <Field label={t("modal.fieldNeighbourhood")}>
+            <Input type="text" value={form.neighbourhood} disabled readOnly />
+          </Field>
+        </div>
       ),
     },
     {
@@ -339,7 +353,7 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
                 {form.title}
               </h3>
               <div className="mt-1 flex flex-wrap gap-2">
-                <Tag>{form.neighbourhood}</Tag>
+                <Tag>{form.neighbourhood ? `${form.neighbourhood}, ${form.city}` : form.city}</Tag>
                 <Tag>{t(`roomTypes.${form.type}`)}</Tag>
                 <Tag>{form.size} m²</Tag>
               </div>
