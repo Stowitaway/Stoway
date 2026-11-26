@@ -11,6 +11,7 @@ import { useEffect, useRef } from "react";
 import { localizedText } from "../data/listings";
 import {
   LISBON_CENTER,
+  MAP_START_CENTER,
   NEIGHBOURHOOD_COORDS,
   jitterCoords,
 } from "../data/neighbourhoodCoords";
@@ -64,7 +65,7 @@ export default function MapView({ listings, highlightedId, onMarkerClick, favori
     const map = new MapLibreMap({
       container: containerRef.current,
       style: MAP_STYLE,
-      center: [LISBON_CENTER[1], LISBON_CENTER[0]],
+      center: [MAP_START_CENTER[1], MAP_START_CENTER[0]],
       zoom: 11,
     });
     map.addControl(new NavigationControl({ showCompass: false }));

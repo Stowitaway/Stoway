@@ -1,3 +1,6 @@
+// Where the map opens before it fits to the listings (Munich, Marienplatz).
+export const MAP_START_CENTER = [48.1374, 11.5755];
+
 export const LISBON_CENTER = [38.7223, -9.1393];
 
 export const NEIGHBOURHOOD_COORDS = {
