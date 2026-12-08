@@ -23,7 +23,6 @@ export default function ListingCard({
         size={listing.size}
         price={listing.price}
         priceUnit={t("perMonth")}
-        hostLabel={t("rentedBy", { host: listing.host })}
         photos={listing.photos ?? []}
         favorite={isFavorite}
         onToggleFavorite={() => onToggleFavorite(listing)}

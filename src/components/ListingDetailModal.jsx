@@ -106,12 +106,9 @@ export default function ListingDetailModal({
           </p>
 
           <div
-            className="mt-2 flex items-center justify-between pt-3"
+            className="mt-2 flex items-center justify-end pt-3"
             style={{ borderTop: "var(--border-width-hairline) solid var(--border-subtle)" }}
           >
-            <span style={{ fontSize: "var(--text-sm)", color: "var(--text-muted)" }}>
-              {t("rentedBy", { host: listing.host })}
-            </span>
             <Button variant="primary" onClick={() => onRequest(listing)}>
               {t("request")}
             </Button>
