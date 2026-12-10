@@ -14,8 +14,34 @@ import { Icon } from "../design-system/components/core/Icon";
 import { Tag } from "../design-system/components/core/Tag";
 import { PriceStamp } from "../design-system/components/core/PriceStamp";
 import { TERMS_VERSION, interpolateLinks } from "../lib/legal";
+import { pseudonym } from "../lib/displayName";
 
 const ROOM_ICON = { cellar: "house-down", garage: "car-front-fill", storage: "door-closed" };
+
+// Price suggestion from the business plan: 40 % of the €22.52/m² monthly
+// self-storage benchmark, times the size. The owner may go up to 50 % either
+// way from it.
+const BENCHMARK_PER_M2 = 22.52;
+const SUGGESTION_SHARE = 0.4;
+const MAX_DEVIATION = 0.5;
+
+function priceRange(size) {
+  const m2 = Number(size);
+  if (!(m2 > 0)) return null;
+  const suggested = Math.max(1, Math.round(m2 * BENCHMARK_PER_M2 * SUGGESTION_SHARE));
+  return {
+    suggested,
+    min: Math.max(1, Math.ceil(suggested * (1 - MAX_DEVIATION))),
+    max: Math.floor(suggested * (1 + MAX_DEVIATION)),
+  };
+}
+
+// The price that will be saved: what the owner typed, or the suggestion if
+// they left the field empty.
+function effectivePrice(form) {
+  if (String(form.price).trim() !== "") return Number(form.price);
+  return priceRange(form.size)?.suggested ?? 0;
+}
 
 function formFromListing(listing) {
   if (!listing) {
@@ -135,7 +161,7 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
         country,
         type: form.type,
         size: Number(form.size) || 0,
-        price: Number(form.price) || 0,
+        price: effectivePrice(form),
         photos: photoUrls,
       };
 
@@ -149,7 +175,9 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
           .insert({
             ...payload,
             owner_id: user.id,
-            host_name: user.user_metadata?.full_name || user.email,
+            // Never the real name: listings are public. Names are only
+            // shared between host and renter once a booking is accepted.
+            host_name: pseudonym(user.id),
             lat,
             lng,
             host_terms_accepted_at: new Date().toISOString(),
@@ -282,17 +310,40 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
     {
       key: "sizePrice",
       icon: "rulers",
-      validate: () => Number(form.size) > 0 && Number(form.price) > 0,
-      render: () => (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field label={t("modal.fieldSize")}>
-            <Input autoFocus required type="number" min="1" value={form.size} onChange={update("size")} />
-          </Field>
-          <Field label={t("modal.fieldPrice")}>
-            <Input required type="number" min="1" value={form.price} onChange={update("price")} />
-          </Field>
-        </div>
-      ),
+      validate: () => {
+        const range = priceRange(form.size);
+        const price = effectivePrice(form);
+        return Boolean(range) && price >= range.min && price <= range.max;
+      },
+      // An out-of-range price is already flagged under the price field.
+      error: () => (priceRange(form.size) ? "" : t("wizard.stepRequired")),
+      render: () => {
+        const range = priceRange(form.size);
+        const price = effectivePrice(form);
+        const outOfRange = Boolean(range) && String(form.price).trim() !== "" && (price < range.min || price > range.max);
+        return (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Field label={t("modal.fieldSize")}>
+              <Input autoFocus required type="number" min="1" value={form.size} onChange={update("size")} />
+            </Field>
+            <Field
+              label={t("modal.fieldPrice")}
+              hint={range ? t("wizard.priceSuggestionHint", range) : t("wizard.priceNeedsSize")}
+              error={outOfRange ? t("wizard.priceOutOfRange", range) : undefined}
+            >
+              <Input
+                type="number"
+                min={range?.min ?? 1}
+                max={range?.max}
+                value={form.price}
+                onChange={update("price")}
+                placeholder={range ? String(range.suggested) : ""}
+                invalid={outOfRange}
+              />
+            </Field>
+          </div>
+        );
+      },
     },
     {
       key: "photos",
@@ -358,7 +409,7 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
                 <Tag>{form.size} m²</Tag>
               </div>
               <div className="mt-1">
-                <PriceStamp amount={form.price} unit={t("perMonth")} />
+                <PriceStamp amount={effectivePrice(form)} unit={t("perMonth")} />
               </div>
             </div>
           </div>
@@ -390,7 +441,7 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
   const handleNext = () => {
     if (!step.validate()) {
       setStepError(
-        step.key === "review" ? t("hostTerms.required") : t("wizard.stepRequired"),
+        step.error ? step.error() : step.key === "review" ? t("hostTerms.required") : t("wizard.stepRequired"),
       );
       return;
     }

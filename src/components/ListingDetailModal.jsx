@@ -9,6 +9,7 @@ import { Badge } from "../design-system/components/core/Badge";
 import { PriceStamp } from "../design-system/components/core/PriceStamp";
 import { FavoriteButton } from "../design-system/components/listings/FavoriteButton";
 import ReportModal from "./ReportModal";
+import { languageName, useTranslatedListing } from "../lib/translate";
 
 const ROOM_ICON = { cellar: "house-down", garage: "car-front-fill", storage: "door-closed" };
 
@@ -22,6 +23,12 @@ export default function ListingDetailModal({
   const { t, locale } = useLanguage();
   const [photoIndex, setPhotoIndex] = useState(0);
   const [showReport, setShowReport] = useState(false);
+  const [showOriginal, setShowOriginal] = useState(false);
+  const text = useTranslatedListing(
+    localizedText(listing.title, locale),
+    localizedText(listing.description, locale),
+    locale,
+  );
 
   const type = ROOM_TYPES.find((rt) => rt.value === listing.type);
   const hasPhotos = listing.photos?.length > 0;
@@ -90,7 +97,7 @@ export default function ListingDetailModal({
         <div className="flex flex-col gap-3" style={{ padding: "var(--pad-modal-y) var(--pad-modal-x)", overflowY: "auto" }}>
           <div className="flex items-start justify-between gap-3">
             <h2 className="m-0" style={{ fontSize: "var(--text-xl)", fontWeight: "var(--weight-bold)", color: "var(--text-strong)" }}>
-              {localizedText(listing.title, locale)}
+              {showOriginal ? text.originalTitle : text.title}
             </h2>
             <PriceStamp amount={listing.price} unit={t("perMonth")} size="lg" />
           </div>
@@ -101,9 +108,26 @@ export default function ListingDetailModal({
             <Tag>{listing.size} m²</Tag>
           </div>
 
-          <p className="m-0" style={{ fontSize: "var(--text-md)", color: "var(--text-body)" }}>
-            {localizedText(listing.description, locale)}
+          <p className="m-0" style={{ fontSize: "var(--text-md)", color: "var(--text-body)", whiteSpace: "pre-line" }}>
+            {showOriginal ? text.originalDescription : text.description}
           </p>
+
+          {text.translated && (
+            <p className="m-0 flex items-center gap-2" style={{ fontSize: "var(--text-xs)", color: "var(--text-muted)" }}>
+              <Icon name="translate" />
+              {showOriginal
+                ? t("translation.showingOriginal")
+                : t("translation.translatedFrom", { language: languageName(text.source, locale) })}
+              {" · "}
+              <button
+                type="button"
+                onClick={() => setShowOriginal((v) => !v)}
+                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--brand)", textDecoration: "underline", fontSize: "inherit" }}
+              >
+                {showOriginal ? t("translation.showTranslation") : t("translation.showOriginal")}
+              </button>
+            </p>
+          )}
 
           <div
             className="mt-2 flex items-center justify-end pt-3"

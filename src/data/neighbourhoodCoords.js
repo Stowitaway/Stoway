@@ -1,6 +1,11 @@
 // Where the map opens before it fits to the listings (Munich, Marienplatz).
 export const MAP_START_CENTER = [48.1374, 11.5755];
 
+// The whole city of Munich as [[west, south], [east, north]]: the default
+// view whenever every listing shown is inside it, so a handful of listings
+// doesn't zoom the map onto one street.
+export const MUNICH_BOUNDS = [[11.36, 48.06], [11.72, 48.25]];
+
 export const LISBON_CENTER = [38.7223, -9.1393];
 
 export const NEIGHBOURHOOD_COORDS = {

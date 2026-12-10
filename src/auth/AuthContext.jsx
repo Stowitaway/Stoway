@@ -7,6 +7,9 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
+  // True after arriving from a "reset your password" email link, until a
+  // new password is saved.
+  const [passwordRecovery, setPasswordRecovery] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -15,8 +18,9 @@ export function AuthProvider({ children }) {
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange(
-      (_event, newSession) => {
+      (event, newSession) => {
         setSession(newSession);
+        if (event === "PASSWORD_RECOVERY") setPasswordRecovery(true);
       },
     );
 
@@ -39,7 +43,8 @@ export function AuthProvider({ children }) {
     () => ({
       user: fakeUser ?? session?.user ?? null,
       loading,
-      signUp: async (email, password, fullName) => {
+      passwordRecovery,
+      signUp: async (email, password, fullName, extra = {}) => {
         const { error } = await supabase.auth.signUp({
           email,
           password,
@@ -48,6 +53,7 @@ export function AuthProvider({ children }) {
               full_name: fullName,
               terms_accepted_at: new Date().toISOString(),
               terms_version: TERMS_VERSION,
+              ...extra,
             },
           },
         });
@@ -60,9 +66,21 @@ export function AuthProvider({ children }) {
         });
         return { error };
       },
+      requestPasswordReset: async (email) => {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin,
+        });
+        return { error };
+      },
+      updatePassword: async (password) => {
+        const { error } = await supabase.auth.updateUser({ password });
+        if (!error) setPasswordRecovery(false);
+        return { error };
+      },
+      cancelPasswordRecovery: () => setPasswordRecovery(false),
       signOut: () => supabase.auth.signOut(),
     }),
-    [session, loading],
+    [session, loading, passwordRecovery],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

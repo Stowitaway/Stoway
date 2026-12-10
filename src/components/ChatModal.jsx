@@ -4,6 +4,7 @@ import { useLanguage } from "../i18n/LanguageContext";
 import { supabase } from "../lib/supabaseClient";
 import { IconButton } from "../design-system/components/core/IconButton";
 import ReportModal from "./ReportModal";
+import { pseudonym } from "../lib/displayName";
 
 export default function ChatModal({ initialConversationId, onClose }) {
   const { t } = useLanguage();
@@ -75,10 +76,9 @@ export default function ChatModal({ initialConversationId, onClose }) {
 
   const activeConversation = conversations.find((c) => c.id === activeId);
 
+  // Real names stay hidden: each side sees the other's random display name.
   const otherPartyName = (conversation) =>
-    conversation.host_id === user.id
-      ? conversation.guest_name
-      : conversation.host_name;
+    pseudonym(conversation.host_id === user.id ? conversation.guest_id : conversation.host_id);
 
   const handleSend = async (e) => {
     e.preventDefault();

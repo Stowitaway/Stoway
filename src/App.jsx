@@ -8,6 +8,7 @@ import Header from "./components/Header";
 import ListingCard from "./components/ListingCard";
 import ListingDetailModal from "./components/ListingDetailModal";
 import MapView from "./components/MapView";
+import NewPasswordModal from "./components/NewPasswordModal";
 import LegalPage from "./pages/LegalPage";
 import ContactPage from "./pages/ContactPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
@@ -23,6 +24,7 @@ import { localizedText } from "./data/listings";
 import { useLanguage } from "./i18n/LanguageContext";
 import { navigate, usePath } from "./lib/navigation";
 import { supabase } from "./lib/supabaseClient";
+import { pseudonym } from "./lib/displayName";
 
 const PAGE_TITLES = {
   "/legal": "legalTitle",
@@ -38,7 +40,7 @@ function mapRow(row) {
 
 function App() {
   const { t, locale } = useLanguage();
-  const { user } = useAuth();
+  const { user, passwordRecovery } = useAuth();
   const path = usePath();
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -160,13 +162,15 @@ function App() {
     }
   };
 
+  // A listing picked on the map stays selected until another pin, the empty
+  // map or its close button is clicked. It's dropped if a search or filter
+  // hides it.
+  const selectedMapListing = filteredListings.find((l) => l.id === highlightedId) ?? null;
+
   useEffect(() => {
-    if (highlightedId === null) return;
-    const el = document.getElementById(`listing-${highlightedId}`);
-    el?.scrollIntoView({ behavior: "smooth", block: "center" });
-    const timeout = setTimeout(() => setHighlightedId(null), 2500);
-    return () => clearTimeout(timeout);
-  }, [highlightedId]);
+    if (highlightedId === null || mapExpanded) return;
+    document.getElementById("map-selection")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [highlightedId, mapExpanded]);
 
   const handleListingWizardDone = (row, action) => {
     if (action === "created") {
@@ -219,9 +223,9 @@ function App() {
           listing_id: listing.id,
           listing_title: localizedText(listing.title, "en"),
           host_id: listing.owner_id,
-          host_name: listing.host,
+          host_name: pseudonym(listing.owner_id),
           guest_id: user.id,
-          guest_name: user.user_metadata?.full_name || user.email,
+          guest_name: pseudonym(user.id),
         })
         .select()
         .single();
@@ -351,15 +355,28 @@ function App() {
                     }
                   />
                 ) : (
+                  <>
+                  {selectedMapListing && (
+                    <div id="map-selection" className="mb-6" style={{ scrollMarginTop: 120 }}>
+                      <ListingCard
+                        featured
+                        listing={selectedMapListing}
+                        onClose={() => setHighlightedId(null)}
+                        onOpen={setSelectedListing}
+                        onRequest={handleRequest}
+                        isFavorite={favoriteIds.has(selectedMapListing.id)}
+                        onToggleFavorite={handleToggleFavorite}
+                      />
+                    </div>
+                  )}
                   <div
                     className={`grid grid-cols-1 sm:grid-cols-2 ${showMap ? "" : "lg:grid-cols-3"}`}
                     style={{ columnGap: "var(--gap-grid-x)", rowGap: "var(--gap-grid-y)" }}
                   >
-                    {filteredListings.map((listing) => (
+                    {filteredListings.filter((l) => l.id !== selectedMapListing?.id).map((listing) => (
                       <ListingCard
                         key={listing.id}
                         listing={listing}
-                        highlighted={listing.id === highlightedId}
                         onOpen={setSelectedListing}
                         onRequest={handleRequest}
                         isFavorite={favoriteIds.has(listing.id)}
@@ -367,6 +384,7 @@ function App() {
                       />
                     ))}
                   </div>
+                  </>
                 )}
               </div>
             )}
@@ -389,8 +407,23 @@ function App() {
                     listings={filteredListings}
                     highlightedId={highlightedId}
                     onMarkerClick={setHighlightedId}
+                    onMapClick={() => setHighlightedId(null)}
                     favoriteIds={favoriteIds}
                   />
+                  {mapExpanded && selectedMapListing && (
+                    <div className="absolute inset-x-16 top-3 z-10 mx-auto max-w-xl">
+                      <ListingCard
+                        featured
+                        compact
+                        listing={selectedMapListing}
+                        onClose={() => setHighlightedId(null)}
+                        onOpen={setSelectedListing}
+                        onRequest={handleRequest}
+                        isFavorite={favoriteIds.has(selectedMapListing.id)}
+                        onToggleFavorite={handleToggleFavorite}
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -406,6 +439,8 @@ function App() {
           onAgreed={handleAgreedToBecomeStowkeeper}
         />
       )}
+
+      {passwordRecovery && <NewPasswordModal />}
 
       {showAuthModal && (
         <AuthModal

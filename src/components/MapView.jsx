@@ -4,7 +4,6 @@ import {
   Map as MapLibreMap,
   Marker,
   NavigationControl,
-  Popup,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef } from "react";
@@ -12,6 +11,7 @@ import { localizedText } from "../data/listings";
 import {
   LISBON_CENTER,
   MAP_START_CENTER,
+  MUNICH_BOUNDS,
   NEIGHBOURHOOD_COORDS,
   jitterCoords,
 } from "../data/neighbourhoodCoords";
@@ -42,24 +42,21 @@ function listingCoords(listing) {
     : jitterCoords(NEIGHBOURHOOD_COORDS[listing.neighbourhood] ?? LISBON_CENTER, listing.id);
 }
 
-function createPopupContent(title, neighbourhood, price, perMonth) {
-  const root = document.createElement("div");
-  const strong = document.createElement("strong");
-  strong.textContent = title;
-  root.append(strong, document.createElement("br"));
-  root.append(`${neighbourhood} · €${price}${perMonth}`);
-  return root;
+function insideBounds([lng, lat], [[west, south], [east, north]]) {
+  return lng >= west && lng <= east && lat >= south && lat <= north;
 }
 
-export default function MapView({ listings, highlightedId, onMarkerClick, favoriteIds }) {
-  const { locale, t } = useLanguage();
+export default function MapView({ listings, highlightedId, onMarkerClick, onMapClick, favoriteIds }) {
+  const { locale } = useLanguage();
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const markersRef = useRef([]);
   const onMarkerClickRef = useRef(onMarkerClick);
+  const onMapClickRef = useRef(onMapClick);
   useEffect(() => {
     onMarkerClickRef.current = onMarkerClick;
-  }, [onMarkerClick]);
+    onMapClickRef.current = onMapClick;
+  }, [onMarkerClick, onMapClick]);
 
   useEffect(() => {
     const map = new MapLibreMap({
@@ -69,6 +66,11 @@ export default function MapView({ listings, highlightedId, onMarkerClick, favori
       zoom: 11,
     });
     map.addControl(new NavigationControl({ showCompass: false }));
+    // A click on empty map (not on a price marker) clears the selection.
+    map.on("click", (e) => {
+      if (e.originalEvent?.target?.closest?.(".sw-marker")) return;
+      onMapClickRef.current?.();
+    });
     mapRef.current = map;
     return () => {
       map.remove();
@@ -86,40 +88,40 @@ export default function MapView({ listings, highlightedId, onMarkerClick, favori
       const isActive = listing.id === highlightedId;
       const isFavorite = favoriteIds?.has(listing.id) ?? false;
       const el = createPriceElement(listing.price, isActive, isFavorite);
-      el.addEventListener("click", () => onMarkerClickRef.current(listing.id));
+      el.title = localizedText(listing.title, locale);
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        onMarkerClickRef.current(listing.id);
+      });
 
-      const popup = new Popup({ offset: 16 }).setDOMContent(
-        createPopupContent(
-          localizedText(listing.title, locale),
-          listing.neighbourhood ? `${listing.neighbourhood}, ${listing.city}` : listing.city,
-          listing.price,
-          t("perMonth"),
-        ),
-      );
       const marker = new Marker({ element: el })
         .setLngLat([lng, lat])
-        .setPopup(popup)
         .addTo(map);
       if (isActive) marker.getElement().style.zIndex = 1;
       return marker;
     });
-  }, [listings, highlightedId, favoriteIds, locale, t]);
+  }, [listings, highlightedId, favoriteIds, locale]);
 
-  // Fits the view to whatever's actually on the map instead of a fixed
-  // Lisbon center/zoom — kept on its own effect, keyed only on `listings`,
-  // so hovering a card (which changes highlightedId) doesn't re-zoom it.
+  // Fits the view to the listings shown. When they're all in Munich, show the
+  // whole city rather than zooming in on them; elsewhere, fit to them but
+  // never closer than city level. Kept on its own effect, keyed only on
+  // `listings`, so selecting a listing doesn't re-zoom the map.
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || listings.length === 0) return;
+    if (!map) return;
     const coords = listings.map((listing) => {
       const [lat, lng] = listingCoords(listing);
       return [lng, lat];
     });
+    if (coords.length === 0 || coords.every((c) => insideBounds(c, MUNICH_BOUNDS))) {
+      map.fitBounds(MUNICH_BOUNDS, { padding: 20, duration: 0 });
+      return;
+    }
     const bounds = coords.reduce(
       (b, c) => b.extend(c),
       new LngLatBounds(coords[0], coords[0]),
     );
-    map.fitBounds(bounds, { padding: 60, maxZoom: 14, duration: 0 });
+    map.fitBounds(bounds, { padding: 60, maxZoom: 11, duration: 0 });
   }, [listings]);
 
   return <div ref={containerRef} className="h-full w-full" />;
