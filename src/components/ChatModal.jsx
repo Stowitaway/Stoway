@@ -6,9 +6,12 @@ import { IconButton } from "../design-system/components/core/IconButton";
 import { Icon } from "../design-system/components/core/Icon";
 import ReportModal from "./ReportModal";
 import { pseudonym } from "../lib/displayName";
+import { languageName, translateText } from "../lib/translate";
+
+const LINK_STYLE = { background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--brand)", textDecoration: "underline", fontSize: "inherit" };
 
 export default function ChatModal({ initialConversationId, onClose }) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const { user } = useAuth();
   const [conversations, setConversations] = useState([]);
   const [loadingList, setLoadingList] = useState(true);
@@ -36,6 +39,22 @@ export default function ChatModal({ initialConversationId, onClose }) {
       });
   }, [user.id]);
   const messagesEndRef = useRef(null);
+  // Per-message translation state, keyed by message id and language:
+  // { status: "loading" | "done" | "same" | "failed", text, source, showOriginal }.
+  const [translations, setTranslations] = useState({});
+
+  const translateMessage = async (m) => {
+    const key = `${m.id}:${locale}`;
+    setTranslations((prev) => ({ ...prev, [key]: { status: "loading" } }));
+    const r = await translateText(m.body, locale);
+    const status = !r.source ? "failed" : r.source === locale || r.text === m.body ? "same" : "done";
+    setTranslations((prev) => ({ ...prev, [key]: { status, text: r.text, source: r.source, showOriginal: false } }));
+  };
+
+  const toggleOriginal = (m) => {
+    const key = `${m.id}:${locale}`;
+    setTranslations((prev) => ({ ...prev, [key]: { ...prev[key], showOriginal: !prev[key].showOriginal } }));
+  };
 
   useEffect(() => {
     supabase
@@ -206,20 +225,61 @@ export default function ChatModal({ initialConversationId, onClose }) {
               </p>
             ) : (
               <div className="flex flex-col gap-2">
-                {messages.map((m) => (
-                  <div
-                    key={m.id}
-                    className="max-w-[75%] rounded-md px-3 py-2"
-                    style={{
-                      fontSize: "var(--text-sm)",
-                      alignSelf: m.sender_id === user.id ? "flex-end" : "flex-start",
-                      background: m.sender_id === user.id ? "var(--brand)" : "var(--surface-sunken)",
-                      color: m.sender_id === user.id ? "var(--text-inverse)" : "var(--text-strong)",
-                    }}
-                  >
-                    {m.body}
-                  </div>
-                ))}
+                {messages.map((m) => {
+                  const mine = m.sender_id === user.id;
+                  const tr = translations[`${m.id}:${locale}`];
+                  const showTranslated = tr?.status === "done" && !tr.showOriginal;
+                  return (
+                    <div
+                      key={m.id}
+                      className="flex max-w-[75%] flex-col gap-1"
+                      style={{ alignSelf: mine ? "flex-end" : "flex-start" }}
+                    >
+                      <div
+                        className="rounded-md px-3 py-2"
+                        style={{
+                          fontSize: "var(--text-sm)",
+                          background: mine ? "var(--brand)" : "var(--surface-sunken)",
+                          color: mine ? "var(--text-inverse)" : "var(--text-strong)",
+                        }}
+                      >
+                        {showTranslated ? tr.text : m.body}
+                      </div>
+                      {!mine && (
+                        <div className="flex flex-wrap items-center gap-1" style={{ fontSize: "var(--text-xs)", color: "var(--text-muted)" }}>
+                          {!tr && (
+                            <button type="button" style={LINK_STYLE} onClick={() => translateMessage(m)}>
+                              {t("translation.translate")}
+                            </button>
+                          )}
+                          {tr?.status === "loading" && <span>{t("translation.translating")}</span>}
+                          {tr?.status === "same" && <span>{t("translation.sameLanguage")}</span>}
+                          {tr?.status === "failed" && (
+                            <>
+                              <span>{t("translation.unavailable")} · </span>
+                              <button type="button" style={LINK_STYLE} onClick={() => translateMessage(m)}>
+                                {t("translation.translate")}
+                              </button>
+                            </>
+                          )}
+                          {tr?.status === "done" && (
+                            <>
+                              <span>
+                                {tr.showOriginal
+                                  ? t("translation.showingOriginal")
+                                  : t("translation.translatedFrom", { language: languageName(tr.source, locale) })}
+                                {" · "}
+                              </span>
+                              <button type="button" style={LINK_STYLE} onClick={() => toggleOriginal(m)}>
+                                {tr.showOriginal ? t("translation.showTranslation") : t("translation.showOriginal")}
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
                 <div ref={messagesEndRef} />
               </div>
             )}

@@ -2,7 +2,7 @@
 Stoway legal texts: Terms of Service + Privacy Policy + Community Commitment & Nondiscrimination Policy, in English, Portuguese, French, German and Italian.
 Each language block starts with a marker comment line "lang:en", "lang:pt", "lang:fr", "lang:de" or "lang:it" (do not remove the markers).
 The site splits this file on those markers and shows the block for the current language.
-The German and Italian blocks are informational translations (the site shows a note saying so); section 16 of the Terms names the binding languages.
+Section 16 of the Terms: all five languages are available, and the English version prevails if they conflict. German and Italian show a note saying so.
 Effective date: 10 December 2026 (Terms, Privacy); 13 October 2026 (Nondiscrimination). When a text changes, update its date in all five languages. If the Nondiscrimination Policy changes materially, also bump COMMUNITY_AGREEMENT_VERSION in src/lib/legal.jsx so Stowkeepers re-accept.
 TODO before publishing: confirm the Supabase project region is in the EU (Supabase dashboard > Project Settings > General).
 -->
@@ -115,7 +115,7 @@ These Terms are governed by German law. Courts in Munich have jurisdiction, with
 
 ## 16. Languages
 
-These Terms are available in Portuguese, English and French. Whatever the language, they are governed by German law (section 15). If there is a conflict, the Portuguese version prevails.
+These Terms are available in English, German, Portuguese, French and Italian. Whatever the language, they are governed by German law (section 15). If there is a conflict, the English version prevails.
 
 # Privacy Policy
 
@@ -430,7 +430,7 @@ Estes Termos regem-se pela lei alemã. São competentes os tribunais de Munique,
 
 ## 16. Línguas
 
-Estes Termos estão disponíveis em português, inglês e francês. Seja qual for a língua, regem-se pela lei alemã (secção 15). Em caso de divergência, prevalece a versão portuguesa.
+Estes Termos estão disponíveis em inglês, alemão, português, francês e italiano. Seja qual for a língua, regem-se pela lei alemã (secção 15). Em caso de divergência, prevalece a versão inglesa.
 
 # Política de Privacidade
 
@@ -745,7 +745,7 @@ Les présentes Conditions sont régies par le droit allemand. Les tribunaux de M
 
 ## 16. Langues
 
-Les présentes Conditions sont disponibles en portugais, en anglais et en français. Quelle que soit la langue, elles sont régies par le droit allemand (section 15). En cas de divergence, la version portugaise prévaut.
+Les présentes Conditions sont disponibles en anglais, en allemand, en portugais, en français et en italien. Quelle que soit la langue, elles sont régies par le droit allemand (section 15). En cas de divergence, la version anglaise prévaut.
 
 # Politique de confidentialité
 
@@ -1060,7 +1060,7 @@ Diese Nutzungsbedingungen unterliegen deutschem Recht. Zuständig sind die Geric
 
 ## 16. Sprachen
 
-Diese Nutzungsbedingungen sind auf Portugiesisch, Englisch und Französisch verfügbar. Unabhängig von der Sprache unterliegen sie deutschem Recht (Abschnitt 15). Bei Widersprüchen hat die portugiesische Fassung Vorrang.
+Diese Nutzungsbedingungen sind auf Englisch, Deutsch, Portugiesisch, Französisch und Italienisch verfügbar. Unabhängig von der Sprache unterliegen sie deutschem Recht (Abschnitt 15). Bei Widersprüchen hat die englische Fassung Vorrang.
 
 # Datenschutzerklärung
 
@@ -1375,7 +1375,7 @@ Questi Termini sono regolati dal diritto tedesco. Sono competenti i tribunali di
 
 ## 16. Lingue
 
-Questi Termini sono disponibili in portoghese, inglese e francese. In qualunque lingua, sono regolati dal diritto tedesco (sezione 15). In caso di contrasto, prevale la versione portoghese.
+Questi Termini sono disponibili in inglese, tedesco, portoghese, francese e italiano. In qualunque lingua, sono regolati dal diritto tedesco (sezione 15). In caso di contrasto, prevale la versione inglese.
 
 # Informativa sulla privacy
 

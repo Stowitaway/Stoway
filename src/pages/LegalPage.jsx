@@ -12,7 +12,7 @@ export default function LegalPage() {
     const source = blocks[locale] ?? blocks.en;
     return {
       html: renderMarkdown(source, { assignTermsPrivacyIds: true }),
-      // Shown for German and Italian, whose texts are informational translations.
+      // German and Italian show a note that the English version prevails.
       isFallback: locale === "de" || locale === "it" || !blocks[locale],
     };
   }, [locale]);
