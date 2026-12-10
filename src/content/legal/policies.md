@@ -3,7 +3,7 @@ Stoway legal texts: Terms of Service + Privacy Policy + Community Commitment & N
 Each language block starts with a marker comment line "lang:en", "lang:pt" or "lang:fr" (do not remove the markers).
 The site splits this file on those markers and shows the block for the current language.
 German and Italian visitors see the English version.
-Effective date: 28 December 2026 (Terms); 11 December 2026 (Privacy); 13 October 2026 (Nondiscrimination). When a text changes, update its date in all three languages. If the Nondiscrimination Policy changes materially, also bump COMMUNITY_AGREEMENT_VERSION in src/lib/legal.jsx so Stowkeepers re-accept.
+Effective date: 10 December 2026 (Terms, Privacy); 13 October 2026 (Nondiscrimination). When a text changes, update its date in all three languages. If the Nondiscrimination Policy changes materially, also bump COMMUNITY_AGREEMENT_VERSION in src/lib/legal.jsx so Stowkeepers re-accept.
 TODO before publishing: confirm the Supabase project region is in the EU (Supabase dashboard > Project Settings > General).
 -->
 
@@ -11,7 +11,7 @@ TODO before publishing: confirm the Supabase project region is in the EU (Supaba
 
 # Terms of Service
 
-Effective date: 28 December 2026
+Effective date: 10 December 2026
 
 ## 1. Who we are
 
@@ -119,7 +119,7 @@ These Terms are available in Portuguese, English and French. Whatever the langua
 
 # Privacy Policy
 
-Effective date: 11 December 2026
+Effective date: 10 December 2026
 
 ## 1. Who is responsible
 
@@ -326,7 +326,7 @@ Without accepting this commitment, you can't list or manage spaces on Stoway. Yo
 
 # Termos de Serviço
 
-Data de entrada em vigor: 28 de dezembro de 2026
+Data de entrada em vigor: 10 de dezembro de 2026
 
 ## 1. Quem somos
 
@@ -434,7 +434,7 @@ Estes Termos estão disponíveis em português, inglês e francês. Seja qual fo
 
 # Política de Privacidade
 
-Data de entrada em vigor: 11 de dezembro de 2026
+Data de entrada em vigor: 10 de dezembro de 2026
 
 ## 1. Quem é o responsável
 
@@ -641,7 +641,7 @@ Sem aceitar este compromisso, não pode anunciar nem gerir espaços na Stoway. P
 
 # Conditions d'utilisation
 
-Date d'entrée en vigueur : 28 décembre 2026
+Date d'entrée en vigueur : 10 décembre 2026
 
 ## 1. Qui sommes-nous
 
@@ -749,7 +749,7 @@ Les présentes Conditions sont disponibles en portugais, en anglais et en franç
 
 # Politique de confidentialité
 
-Date d'entrée en vigueur : 11 décembre 2026
+Date d'entrée en vigueur : 10 décembre 2026
 
 ## 1. Responsable du traitement
 

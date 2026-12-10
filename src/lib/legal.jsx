@@ -1,4 +1,4 @@
-export const TERMS_VERSION = "2026-10-09";
+export const TERMS_VERSION = "2026-12-10";
 export const COMMUNITY_AGREEMENT_VERSION = "2026-10-13";
 
 // Splits "...{terms}..." into text/link fragments, so `links.terms` can be
