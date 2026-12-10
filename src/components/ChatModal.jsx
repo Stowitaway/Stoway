@@ -183,7 +183,7 @@ export default function ChatModal({ initialConversationId, onClose }) {
             style={{ borderBottom: "var(--border-width-hairline) solid var(--border-subtle)", background: "var(--surface-sunken)" }}
           >
             <span className="sm:hidden">
-              <IconButton icon="chevron-left" size="sm" label="Back" onClick={() => setMobileView("list")} />
+              <IconButton icon="chevron-left" size="sm" label={t("modal.back")} onClick={() => setMobileView("list")} />
             </span>
             <span className="flex-1" style={{ fontWeight: "var(--weight-semibold)", color: "var(--text-strong)" }}>
               {activeConversation ? otherPartyName(activeConversation) : ""}

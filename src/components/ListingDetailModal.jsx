@@ -82,10 +82,10 @@ export default function ListingDetailModal({
           {hasMultiplePhotos && (
             <>
               <span className="absolute left-3 top-1/2 -translate-y-1/2">
-                <IconButton icon="chevron-left" variant="onimage" label="Previous photo" onClick={goPrev} />
+                <IconButton icon="chevron-left" variant="onimage" label={t("modal.previousPhoto")} onClick={goPrev} />
               </span>
               <span className="absolute right-3 top-1/2 -translate-y-1/2">
-                <IconButton icon="chevron-right" variant="onimage" label="Next photo" onClick={goNext} />
+                <IconButton icon="chevron-right" variant="onimage" label={t("modal.nextPhoto")} onClick={goNext} />
               </span>
               <span className="absolute bottom-3 left-3">
                 <Badge variant="overlay">{photoIndex + 1} / {photos.length}</Badge>

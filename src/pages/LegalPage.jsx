@@ -9,11 +9,11 @@ export default function LegalPage() {
 
   const { html, isFallback } = useMemo(() => {
     const blocks = splitByLang(policiesRaw);
-    const fallback = locale === "de" || locale === "it";
     const source = blocks[locale] ?? blocks.en;
     return {
       html: renderMarkdown(source, { assignTermsPrivacyIds: true }),
-      isFallback: fallback,
+      // Shown for German and Italian, whose texts are informational translations.
+      isFallback: locale === "de" || locale === "it" || !blocks[locale],
     };
   }, [locale]);
 

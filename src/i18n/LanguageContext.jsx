@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { DEFAULT_LOCALE, LOCALES, translate } from "./translations";
 
 const STORAGE_KEY = "stoway-locale";
@@ -20,6 +20,10 @@ const LanguageContext = createContext(null);
 
 export function LanguageProvider({ children }) {
   const [locale, setLocaleState] = useState(getInitialLocale);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const setLocale = (code) => {
     setLocaleState(code);
