@@ -3,7 +3,7 @@ Stoway legal texts: Terms of Service + Privacy Policy + Community Commitment & N
 Each language block starts with a marker comment line "lang:en", "lang:pt" or "lang:fr" (do not remove the markers).
 The site splits this file on those markers and shows the block for the current language.
 German and Italian visitors see the English version.
-Effective date: 26 December 2026 (Terms, Privacy); 13 October 2026 (Nondiscrimination). When a text changes, update its date in all three languages. If the Nondiscrimination Policy changes materially, also bump COMMUNITY_AGREEMENT_VERSION in src/lib/legal.jsx so Stowkeepers re-accept.
+Effective date: 28 December 2026 (Terms); 11 December 2026 (Privacy); 13 October 2026 (Nondiscrimination). When a text changes, update its date in all three languages. If the Nondiscrimination Policy changes materially, also bump COMMUNITY_AGREEMENT_VERSION in src/lib/legal.jsx so Stowkeepers re-accept.
 TODO before publishing: confirm the Supabase project region is in the EU (Supabase dashboard > Project Settings > General).
 -->
 
@@ -11,7 +11,7 @@ TODO before publishing: confirm the Supabase project region is in the EU (Supaba
 
 # Terms of Service
 
-Effective date: 26 December 2026
+Effective date: 28 December 2026
 
 ## 1. Who we are
 
@@ -19,11 +19,13 @@ Stoway (stoway.net) is based in Munich, Germany ("Stoway", "we"). From February 
 
 ## 2. What Stoway is — and is not
 
-1. Stoway is an online platform that lets people who have spare space ("Hosts") advertise it, and people who need storage ("Renters") find it and contact Hosts.
+1. Stoway is an online platform that lets people who have spare space ("Hosts") advertise it, and people who need storage ("Renters") find it and send Hosts a booking request.
 2. **Stoway is not a party to any agreement between a Host and a Renter.** Any rental is a contract made directly between them. Stoway does not own, operate, inspect, manage or control any listed space.
 3. **Stoway never takes custody of stored items.** We do not hold keys or access codes, and we do not receive, move or watch over anyone's belongings.
 4. Stoway does not guarantee the existence, condition, safety, legality or suitability of any space, or the identity, conduct or reliability of any user. Nothing on the site means a space has been checked or approved by us unless we say so expressly.
 5. Stoway currently does not process payments. Any payment between Host and Renter is arranged between them.
+6. **Booking requests.** A Renter asks for a space by sending the Host a booking request with a start date, an end date and a price. The price is the monthly price pro rata per day, counting a month as 30 days. The Host accepts or declines the request in the Stowkeeper dashboard. The Renter can withdraw a request while it is pending, and can ask to extend an accepted booking with a new request that starts on the day the old one ends, which the Host confirms. Accepting a request does not involve any payment through Stoway: Host and Renter still agree payment and the other key terms between them (section 4.4).
+7. **Names and addresses.** Until a booking is accepted, Hosts and Renters see each other only under a random display name. Once the Host accepts, both see each other's real name, the Renter sees the exact address of the space, and the two can message each other.
 
 ## 3. Eligibility and accounts
 
@@ -42,6 +44,7 @@ If you list a space, you confirm that:
 4. You will put the key terms of each rental in writing with the Renter (dates, price, access, deposit, notice period, what happens to items left behind).
 5. You will meet your own legal and tax obligations, including declaring rental income.
 6. **You are responsible for the items stored in your space.** From the moment the Renter's items enter your space until they are collected, you are liable to the Renter for their loss, theft or damage, except where caused by the Renter, by a prohibited item (section 6), or by events beyond your reasonable control. You accept this responsibility when you publish a listing. We strongly recommend insurance that covers it.
+7. Your monthly price stays within 50 % above or below the price Stoway suggests in the listing form for the size of your space. If you leave the price empty, the suggestion is used.
 
 ## 5. Renter obligations
 
@@ -66,9 +69,10 @@ Do not use a space as a living space, a workshop, or for any business activity t
 
 ## 7. Listings, messages and your content
 
-1. You keep ownership of what you post (listing text, photos, messages). You give Stoway a free, non-exclusive licence to host, display, translate and promote it on Stoway and its marketing channels for as long as it stays on the site.
+1. You keep ownership of what you post (listing text, photos, messages). You give Stoway a free, non-exclusive licence to host, display, translate and promote it on Stoway and its marketing channels for as long as it stays on the site. Listing titles and descriptions are translated automatically by a third-party service, and visitors can always show the original text.
 2. You must not post content that is false, misleading, unlawful, discriminatory, abusive, or that infringes someone else's rights.
 3. Do not use Stoway messages for spam, scams, or to move users onto off-platform deals designed to defraud them.
+4. Messaging between a Host and a Renter is only possible once the Host has accepted a booking request. Conversations started before this rule are read-only.
 
 ## 8. Reporting and moderation
 
@@ -115,7 +119,7 @@ These Terms are available in Portuguese, English and French. Whatever the langua
 
 # Privacy Policy
 
-Effective date: 26 December 2026
+Effective date: 11 December 2026
 
 ## 1. Who is responsible
 
@@ -125,14 +129,17 @@ Your personal data is controlled by Stoway, based in Munich, Germany (from Febru
 
 | Data | When | Visible to |
 | --- | --- | --- |
-| Name, email address, password (stored hashed) | You create an account | Your name: users you message. Email: only us |
+| Name, email address, password (stored hashed) | You create an account | Your real name: only the other person in a booking the Host has accepted. Everyone else sees a random display name (e.g. "CalmOtter42"). Email: only us |
+| How you heard about Stoway (flyer, WhatsApp group, friend or family, neighbourhood platform, or your own answer) | You sign up | Only us |
 | Listing details: title, description, type, size, price, neighbourhood, photos | You list a space | Everyone, including visitors without an account |
-| Space address | You list a space | Only us. The public map shows an approximate location, deliberately offset from the real address |
-| Messages, and the name of the listing they relate to | You chat with another user | You and the other user; us when handling a report or legal request |
+| Exact space address, stored in a separate protected table | You list a space | Us, the Host, and Renters whose booking the Host has accepted. The public map shows only an approximate location, deliberately offset from the real address |
+| Booking requests: listing, Host, Renter, dates, price, status (pending, accepted, declined, withdrawn) and the time of the decision | You send or answer a booking request | The Host, the Renter and us |
+| Messages, and the name of the listing they relate to | You chat with another user. Chat is only possible between a Host and a Renter once a booking is accepted | You and the other user; us when handling a report or legal request |
 | Favourites | You save a listing | Only you |
 | Reports you send, and our decisions on them | You report content, or your content is reported | Us; the reported user gets the reason for any action |
 | Technical data: IP address, browser, device, timestamps, error logs | You visit the site | Us and our hosting providers |
 | Language preference | You pick a language | Stored only in your browser |
+| Your approximate location (optional) | You open the map and allow location access in your browser | No one. It is used only in your browser to centre the map, and is not sent to us or stored |
 
 We do not collect payment details, ID documents or special categories of data. Please do not put sensitive information (health, ID numbers, bank details) in listings or messages.
 
@@ -140,8 +147,13 @@ We do not collect payment details, ID documents or special categories of data. P
 
 | Purpose | Legal basis (GDPR art. 6) |
 | --- | --- |
-| Create and run your account; publish listings; let Hosts and Renters contact each other | Contract (art. 6(1)(b)) |
+| Create and run your account; publish listings; handle booking requests; let Hosts and Renters contact each other once a booking is accepted | Contract (art. 6(1)(b)) |
+| Share the exact address and real names with the other party once a booking is accepted | Contract |
+| Remind Renters on the site before their booking ends, so they can extend it | Contract |
 | Show listings on a map, by converting the address into approximate coordinates | Contract |
+| Centre the map on your city, if you allow location access | Your consent, given through your browser's permission prompt (art. 6(1)(a)) |
+| Machine-translate listing titles and descriptions into the visitor's language | Legitimate interest in letting visitors read every listing (art. 6(1)(f)) |
+| Measure which channels bring new users, from the sign-up question | Legitimate interest in spending our time on the channels that work |
 | Keep the site secure; prevent fraud, spam and abuse; moderate content and handle reports | Legitimate interest in a safe platform (art. 6(1)(f)) |
 | Answer your questions and complaints | Contract, or legitimate interest |
 | Comply with the law: Digital Services Act duties, tax rules, requests from authorities | Legal obligation (art. 6(1)(c)) |
@@ -159,8 +171,9 @@ We use these service providers (processors), bound by data processing agreements
 | --- | --- | --- |
 | Supabase Inc. | Database, user accounts, photo storage, realtime chat | Data stored in the European Union; US company |
 | Cloudflare Inc. | Website hosting, delivery and security | Global network; US company |
-| Hyperknot Software Kft. (OpenFreeMap) | Map tiles shown on the site | Hungary (EU) |
+| Hyperknot Software Kft. (OpenFreeMap) | Map tiles shown on the site. If you allow location access, the tiles loaded for your area can show the provider your approximate location, together with your IP address | Hungary (EU) |
 | OpenStreetMap Foundation (Nominatim) | Converts a Host's address into map coordinates | United Kingdom |
+| Translated srl (MyMemory) | Machine-translates listing titles and descriptions into the visitor's language. It receives the listing text and the visitor's IP address | Italy (EU) |
 | Google (Gmail) | Our contact email | EU and US |
 | Resend Inc. | Emails us each report submitted on the site | US |
 
@@ -178,13 +191,19 @@ We use no advertising or analytics cookies. We store in your browser only what t
 | --- | --- | --- |
 | Supabase login session (browser local storage) | Keeps you signed in | Until you sign out |
 | Language preference (browser local storage) | Remembers your chosen language | Until you clear it |
+| Translation cache (browser local storage) | Keeps translated listing texts so they are not translated again | Until you clear it |
 
 Because these are strictly necessary, they do not require your consent under § 25 of the German Telecommunications Digital Services Data Protection Act (TDDDG). If we ever add analytics or marketing tools, we will ask for your consent first and update this policy.
+
+We store no location data. If you allow location access, your browser, not Stoway, remembers that choice.
 
 ## 7. How long we keep it
 
 - **Account, listings, favourites:** until you delete your account. Deleting your account deletes your listings, photos and favourites.
 - **Messages:** while both participants' accounts exist. When either participant deletes their account, the conversation is deleted for both.
+- **Exact space address:** until the listing is deleted. The address is deleted with its listing.
+- **Booking requests:** declined or withdrawn requests for 6 months. Accepted bookings for 3 years after the booking ends, so that either side can raise a claim, unless tax law requires us to keep them longer.
+- **How you heard about Stoway:** until you delete your account.
 - **Reports and moderation decisions:** 6 months after the case is closed, or longer if needed for a legal claim.
 - **Technical logs:** up to 30 days.
 - **Data needed for legal claims or legal obligations:** as long as the law requires, e.g. up to 3 years for civil claims, or longer for tax records.
@@ -200,6 +219,8 @@ You can ask us to:
 5. **Object** to uses based on legitimate interest
 6. **Port** your data to you or another service, in a common format
 7. **Withdraw consent** at any time, for anything based on consent
+
+You can refuse or withdraw location access at any time in your browser settings. The map still works and opens on Munich.
 
 Write to stoway.support@gmail.com. We reply within one month, free of charge. We may ask you to confirm your identity first.
 
@@ -305,7 +326,7 @@ Without accepting this commitment, you can't list or manage spaces on Stoway. Yo
 
 # Termos de Serviço
 
-Data de entrada em vigor: 26 de dezembro de 2026
+Data de entrada em vigor: 28 de dezembro de 2026
 
 ## 1. Quem somos
 
@@ -313,11 +334,13 @@ A Stoway (stoway.net) está sediada em Munique, Alemanha («Stoway», «nós»).
 
 ## 2. O que a Stoway é — e o que não é
 
-1. A Stoway é uma plataforma online que permite a pessoas com espaço disponível («Anfitriões») anunciá-lo, e a pessoas que precisam de arrumação («Locatários») encontrá-lo e contactar os Anfitriões.
+1. A Stoway é uma plataforma online que permite a pessoas com espaço disponível («Anfitriões») anunciá-lo, e a pessoas que precisam de arrumação («Locatários») encontrá-lo e enviar aos Anfitriões um pedido de reserva.
 2. **A Stoway não é parte de nenhum acordo entre um Anfitrião e um Locatário.** Qualquer arrendamento é um contrato celebrado diretamente entre eles. A Stoway não é proprietária, não explora, não inspeciona, não gere nem controla nenhum espaço anunciado.
 3. **A Stoway nunca fica com a guarda dos bens armazenados.** Não temos chaves nem códigos de acesso, e não recebemos, transportamos nem vigiamos os bens de ninguém.
 4. A Stoway não garante a existência, o estado, a segurança, a legalidade ou a adequação de qualquer espaço, nem a identidade, a conduta ou a fiabilidade de qualquer utilizador. Nada no site significa que um espaço foi verificado ou aprovado por nós, salvo indicação expressa.
 5. A Stoway não processa pagamentos de momento. Qualquer pagamento entre Anfitrião e Locatário é acordado entre eles.
+6. **Pedidos de reserva.** O Locatário pede um espaço enviando ao Anfitrião um pedido de reserva com uma data de início, uma data de fim e um preço. O preço é o preço mensal calculado proporcionalmente por dia, contando um mês como 30 dias. O Anfitrião aceita ou recusa o pedido no painel de Stowkeeper. O Locatário pode retirar um pedido enquanto estiver pendente e pode pedir a prorrogação de uma reserva aceite através de um novo pedido que começa no dia em que a anterior termina, e que o Anfitrião confirma. A aceitação de um pedido não envolve qualquer pagamento através da Stoway: o Anfitrião e o Locatário continuam a acordar entre si o pagamento e as restantes condições essenciais (secção 4.4).
+7. **Nomes e moradas.** Até uma reserva ser aceite, Anfitriões e Locatários veem-se apenas através de um nome de apresentação aleatório. Quando o Anfitrião aceita, ambos passam a ver o nome real um do outro, o Locatário vê a morada exata do espaço e os dois podem trocar mensagens.
 
 ## 3. Requisitos e contas
 
@@ -336,6 +359,7 @@ Ao anunciar um espaço, confirma que:
 4. Acordará por escrito com o Locatário os termos essenciais de cada arrendamento (datas, preço, acesso, caução, pré-aviso, destino dos bens deixados no espaço).
 5. Cumprirá as suas próprias obrigações legais e fiscais, incluindo a declaração dos rendimentos do arrendamento.
 6. **É responsável pelos bens armazenados no seu espaço.** Desde o momento em que os bens do Locatário entram no seu espaço até serem levantados, responde perante o Locatário pela sua perda, furto ou dano, exceto quando causados pelo Locatário, por um bem proibido (secção 6) ou por acontecimentos fora do seu controlo razoável. Aceita esta responsabilidade ao publicar um anúncio. Recomendamos vivamente um seguro que a cubra.
+7. O seu preço mensal fica entre 50 % abaixo e 50 % acima do preço que a Stoway sugere no formulário do anúncio para a dimensão do seu espaço. Se deixar o preço em branco, é usada a sugestão.
 
 ## 5. Obrigações do Locatário
 
@@ -360,9 +384,10 @@ Não utilize um espaço como habitação, oficina ou para qualquer atividade com
 
 ## 7. Anúncios, mensagens e os seus conteúdos
 
-1. Mantém a titularidade do que publica (texto dos anúncios, fotografias, mensagens). Concede à Stoway uma licença gratuita e não exclusiva para alojar, apresentar, traduzir e promover esses conteúdos na Stoway e nos seus canais de marketing, enquanto se mantiverem no site.
+1. Mantém a titularidade do que publica (texto dos anúncios, fotografias, mensagens). Concede à Stoway uma licença gratuita e não exclusiva para alojar, apresentar, traduzir e promover esses conteúdos na Stoway e nos seus canais de marketing, enquanto se mantiverem no site. Os títulos e descrições dos anúncios são traduzidos automaticamente por um serviço de terceiros, e os visitantes podem sempre mostrar o texto original.
 2. Não pode publicar conteúdos falsos, enganosos, ilícitos, discriminatórios, abusivos ou que violem direitos de terceiros.
 3. Não utilize as mensagens da Stoway para spam, burlas ou para levar utilizadores para negócios fora da plataforma com o objetivo de os defraudar.
+4. As mensagens entre um Anfitrião e um Locatário só são possíveis depois de o Anfitrião aceitar um pedido de reserva. As conversas iniciadas antes desta regra são apenas de leitura.
 
 ## 8. Denúncias e moderação
 
@@ -409,7 +434,7 @@ Estes Termos estão disponíveis em português, inglês e francês. Seja qual fo
 
 # Política de Privacidade
 
-Data de entrada em vigor: 26 de dezembro de 2026
+Data de entrada em vigor: 11 de dezembro de 2026
 
 ## 1. Quem é o responsável
 
@@ -419,14 +444,17 @@ Os seus dados pessoais são tratados sob a responsabilidade da Stoway, sediada e
 
 | Dados | Quando | Quem os vê |
 | --- | --- | --- |
-| Nome, endereço de email, palavra-passe (guardada de forma cifrada) | Quando cria uma conta | O seu nome: os utilizadores com quem troca mensagens. O email: apenas nós |
+| Nome, endereço de email, palavra-passe (guardada de forma cifrada) | Quando cria uma conta | O seu nome real: apenas a outra pessoa numa reserva que o Anfitrião aceitou. Todos os outros veem um nome de apresentação aleatório (por exemplo, «CalmOtter42»). O email: apenas nós |
+| Como conheceu a Stoway (folheto, grupo de WhatsApp, amigo ou familiar, plataforma de bairro, ou a sua própria resposta) | Quando se regista | Apenas nós |
 | Dados do anúncio: título, descrição, tipo, dimensão, preço, bairro, fotografias | Quando anuncia um espaço | Todos, incluindo visitantes sem conta |
-| Morada do espaço | Quando anuncia um espaço | Apenas nós. O mapa público mostra uma localização aproximada, propositadamente desviada da morada real |
-| Mensagens e o nome do anúncio a que se referem | Quando conversa com outro utilizador | Si e o outro utilizador; nós, ao tratar uma denúncia ou um pedido legal |
+| Morada exata do espaço, guardada numa tabela protegida separada | Quando anuncia um espaço | Nós, o Anfitrião e os Locatários cuja reserva o Anfitrião aceitou. O mapa público mostra apenas uma localização aproximada, propositadamente desviada da morada real |
+| Pedidos de reserva: anúncio, Anfitrião, Locatário, datas, preço, estado (pendente, aceite, recusado, retirado) e o momento da decisão | Quando envia ou responde a um pedido de reserva | O Anfitrião, o Locatário e nós |
+| Mensagens e o nome do anúncio a que se referem | Quando conversa com outro utilizador. A conversa só é possível entre um Anfitrião e um Locatário depois de uma reserva ser aceite | Si e o outro utilizador; nós, ao tratar uma denúncia ou um pedido legal |
 | Favoritos | Quando guarda um anúncio | Apenas si |
 | Denúncias que envia e as nossas decisões sobre elas | Quando denuncia um conteúdo, ou o seu conteúdo é denunciado | Nós; o utilizador denunciado recebe o motivo de qualquer medida |
 | Dados técnicos: endereço IP, navegador, dispositivo, datas e horas, registos de erros | Quando visita o site | Nós e os nossos fornecedores de alojamento |
 | Preferência de idioma | Quando escolhe um idioma | Guardada apenas no seu navegador |
+| A sua localização aproximada (opcional) | Quando abre o mapa e permite o acesso à localização no seu navegador | Ninguém. É usada apenas no seu navegador para centrar o mapa, e não nos é enviada nem é guardada |
 
 Não recolhemos dados de pagamento, documentos de identificação nem categorias especiais de dados. Não inclua informação sensível (saúde, números de identificação, dados bancários) em anúncios ou mensagens.
 
@@ -434,8 +462,13 @@ Não recolhemos dados de pagamento, documentos de identificação nem categorias
 
 | Finalidade | Fundamento jurídico (RGPD, art. 6.º) |
 | --- | --- |
-| Criar e gerir a sua conta; publicar anúncios; permitir o contacto entre Anfitriões e Locatários | Execução de contrato (art. 6.º, n.º 1, al. b)) |
+| Criar e gerir a sua conta; publicar anúncios; tratar pedidos de reserva; permitir o contacto entre Anfitriões e Locatários depois de uma reserva ser aceite | Execução de contrato (art. 6.º, n.º 1, al. b)) |
+| Partilhar a morada exata e os nomes reais com a outra parte depois de uma reserva ser aceite | Execução de contrato |
+| Lembrar os Locatários, no site, antes do fim da reserva, para que a possam prorrogar | Execução de contrato |
 | Mostrar anúncios num mapa, convertendo a morada em coordenadas aproximadas | Execução de contrato |
+| Centrar o mapa na sua cidade, se permitir o acesso à localização | O seu consentimento, dado através do pedido de permissão do seu navegador (art. 6.º, n.º 1, al. a)) |
+| Traduzir automaticamente os títulos e descrições dos anúncios para o idioma do visitante | Interesse legítimo em permitir que os visitantes leiam todos os anúncios (art. 6.º, n.º 1, al. f)) |
+| Medir que canais trazem novos utilizadores, a partir da pergunta feita no registo | Interesse legítimo em dedicar o nosso tempo aos canais que funcionam |
 | Manter o site seguro; prevenir fraude, spam e abusos; moderar conteúdos e tratar denúncias | Interesse legítimo numa plataforma segura (art. 6.º, n.º 1, al. f)) |
 | Responder às suas questões e reclamações | Execução de contrato ou interesse legítimo |
 | Cumprir a lei: obrigações do Regulamento dos Serviços Digitais, regras fiscais, pedidos das autoridades | Obrigação jurídica (art. 6.º, n.º 1, al. c)) |
@@ -453,8 +486,9 @@ Recorremos aos seguintes prestadores de serviços (subcontratantes), vinculados 
 | --- | --- | --- |
 | Supabase Inc. | Base de dados, contas de utilizador, armazenamento de fotografias, chat em tempo real | Dados guardados na União Europeia; empresa dos EUA |
 | Cloudflare Inc. | Alojamento, distribuição e segurança do site | Rede global; empresa dos EUA |
-| Hyperknot Software Kft. (OpenFreeMap) | Mosaicos do mapa apresentado no site | Hungria (UE) |
+| Hyperknot Software Kft. (OpenFreeMap) | Mosaicos do mapa apresentado no site. Se permitir o acesso à localização, os mosaicos carregados para a sua zona podem revelar ao prestador a sua localização aproximada, juntamente com o seu endereço IP | Hungria (UE) |
 | OpenStreetMap Foundation (Nominatim) | Converte a morada do Anfitrião em coordenadas no mapa | Reino Unido |
+| Translated srl (MyMemory) | Traduz automaticamente os títulos e descrições dos anúncios para o idioma do visitante. Recebe o texto do anúncio e o endereço IP do visitante | Itália (UE) |
 | Google (Gmail) | O nosso email de contacto | UE e EUA |
 | Resend Inc. | Envia-nos por email cada denúncia submetida no site | EUA |
 
@@ -472,13 +506,19 @@ Não utilizamos cookies de publicidade nem de análise. Guardamos no seu navegad
 | --- | --- | --- |
 | Sessão de início de sessão Supabase (armazenamento local do navegador) | Mantém a sua sessão iniciada | Até terminar a sessão |
 | Preferência de idioma (armazenamento local do navegador) | Lembra o idioma escolhido | Até a apagar |
+| Cache de traduções (armazenamento local do navegador) | Guarda os textos dos anúncios já traduzidos para não voltarem a ser traduzidos | Até a apagar |
 
 Por serem estritamente necessários, não exigem o seu consentimento ao abrigo do § 25 da lei alemã de proteção de dados nas telecomunicações e serviços digitais (TDDDG). Se um dia adicionarmos ferramentas de análise ou de marketing, pediremos primeiro o seu consentimento e atualizaremos esta política.
+
+Não guardamos dados de localização. Se permitir o acesso à localização, é o seu navegador, e não a Stoway, que memoriza essa escolha.
 
 ## 7. Durante quanto tempo os conservamos
 
 - **Conta, anúncios, favoritos:** até eliminar a sua conta. A eliminação da conta apaga os seus anúncios, fotografias e favoritos.
 - **Mensagens:** enquanto existirem as contas de ambos os participantes. Quando um dos participantes elimina a conta, a conversa é apagada para ambos.
+- **Morada exata do espaço:** até o anúncio ser eliminado. A morada é apagada juntamente com o anúncio.
+- **Pedidos de reserva:** pedidos recusados ou retirados durante 6 meses. Reservas aceites durante 3 anos após o fim da reserva, para que qualquer das partes possa apresentar uma reclamação, salvo se a lei fiscal nos obrigar a conservá-las por mais tempo.
+- **Como conheceu a Stoway:** até eliminar a sua conta.
 - **Denúncias e decisões de moderação:** 6 meses após o encerramento do caso, ou mais se necessário para um processo judicial.
 - **Registos técnicos:** até 30 dias.
 - **Dados necessários para processos judiciais ou obrigações legais:** pelo tempo exigido por lei, por exemplo até 3 anos para ações cíveis, ou mais para registos fiscais.
@@ -494,6 +534,8 @@ Pode pedir-nos que:
 5. **Oposição:** deixemos de os usar com base no interesse legítimo
 6. **Portabilidade:** lhe entreguemos os seus dados, ou a outro serviço, num formato comum
 7. **Retirada do consentimento:** a qualquer momento, para tudo o que se baseie no consentimento
+
+Pode recusar ou retirar o acesso à localização a qualquer momento nas definições do seu navegador. O mapa continua a funcionar e abre em Munique.
 
 Escreva para stoway.support@gmail.com. Respondemos no prazo de um mês, gratuitamente. Podemos pedir-lhe que confirme primeiro a sua identidade.
 
@@ -599,7 +641,7 @@ Sem aceitar este compromisso, não pode anunciar nem gerir espaços na Stoway. P
 
 # Conditions d'utilisation
 
-Date d'entrée en vigueur : 26 décembre 2026
+Date d'entrée en vigueur : 28 décembre 2026
 
 ## 1. Qui sommes-nous
 
@@ -607,11 +649,13 @@ Stoway (stoway.net) est basé à Munich, en Allemagne (« Stoway », « nous »)
 
 ## 2. Ce que Stoway est — et n'est pas
 
-1. Stoway est une plateforme en ligne qui permet aux personnes disposant d'un espace libre (« Hôtes ») de le proposer, et aux personnes ayant besoin de stockage (« Locataires ») de le trouver et de contacter les Hôtes.
+1. Stoway est une plateforme en ligne qui permet aux personnes disposant d'un espace libre (« Hôtes ») de le proposer, et aux personnes ayant besoin de stockage (« Locataires ») de le trouver et d'envoyer une demande de réservation aux Hôtes.
 2. **Stoway n'est partie à aucun accord entre un Hôte et un Locataire.** Toute location est un contrat conclu directement entre eux. Stoway ne possède, n'exploite, n'inspecte, ne gère ni ne contrôle aucun espace proposé.
 3. **Stoway n'a jamais la garde des biens stockés.** Nous ne détenons ni clés ni codes d'accès, et nous ne recevons, ne déplaçons ni ne surveillons les biens de quiconque.
 4. Stoway ne garantit ni l'existence, ni l'état, ni la sécurité, ni la légalité, ni l'adéquation d'un espace, ni l'identité, le comportement ou la fiabilité d'un utilisateur. Rien sur le site ne signifie qu'un espace a été vérifié ou approuvé par nous, sauf mention expresse.
 5. Stoway ne traite actuellement aucun paiement. Tout paiement entre Hôte et Locataire est organisé entre eux.
+6. **Demandes de réservation.** Un Locataire demande un espace en envoyant à l'Hôte une demande de réservation indiquant une date de début, une date de fin et un prix. Le prix correspond au prix mensuel calculé au prorata par jour, un mois comptant 30 jours. L'Hôte accepte ou refuse la demande dans le tableau de bord Stowkeeper. Le Locataire peut retirer une demande tant qu'elle est en attente, et peut demander à prolonger une réservation acceptée par une nouvelle demande commençant le jour où la précédente se termine, que l'Hôte confirme. L'acceptation d'une demande n'implique aucun paiement via Stoway : l'Hôte et le Locataire conviennent toujours entre eux du paiement et des autres conditions essentielles (section 4.4).
+7. **Noms et adresses.** Tant qu'une réservation n'est pas acceptée, Hôtes et Locataires ne se voient que sous un nom d'affichage aléatoire. Dès que l'Hôte accepte, chacun voit le vrai nom de l'autre, le Locataire voit l'adresse exacte de l'espace, et les deux peuvent échanger des messages.
 
 ## 3. Conditions d'accès et comptes
 
@@ -630,6 +674,7 @@ En proposant un espace, vous confirmez que :
 4. Vous conviendrez par écrit avec le Locataire des conditions essentielles de chaque location (dates, prix, accès, dépôt de garantie, préavis, sort des biens laissés sur place).
 5. Vous respecterez vos propres obligations légales et fiscales, y compris la déclaration de vos revenus locatifs.
 6. **Vous êtes responsable des biens stockés dans votre espace.** Dès l'entrée des biens du Locataire dans votre espace et jusqu'à leur retrait, vous répondez envers le Locataire de leur perte, de leur vol ou de leur détérioration, sauf lorsqu'ils sont causés par le Locataire, par un bien interdit (section 6) ou par des événements échappant à votre contrôle raisonnable. Vous acceptez cette responsabilité en publiant une annonce. Nous vous recommandons vivement une assurance qui la couvre.
+7. Votre prix mensuel reste compris entre 50 % en dessous et 50 % au-dessus du prix que Stoway suggère dans le formulaire d'annonce pour la surface de votre espace. Si vous laissez le prix vide, la suggestion est utilisée.
 
 ## 5. Obligations du Locataire
 
@@ -654,9 +699,10 @@ N'utilisez pas un espace comme logement, comme atelier, ou pour une activité co
 
 ## 7. Annonces, messages et vos contenus
 
-1. Vous restez propriétaire de ce que vous publiez (texte des annonces, photos, messages). Vous accordez à Stoway une licence gratuite et non exclusive pour héberger, afficher, traduire et promouvoir ces contenus sur Stoway et ses canaux marketing, tant qu'ils restent sur le site.
+1. Vous restez propriétaire de ce que vous publiez (texte des annonces, photos, messages). Vous accordez à Stoway une licence gratuite et non exclusive pour héberger, afficher, traduire et promouvoir ces contenus sur Stoway et ses canaux marketing, tant qu'ils restent sur le site. Les titres et descriptions des annonces sont traduits automatiquement par un service tiers, et les visiteurs peuvent toujours afficher le texte original.
 2. Vous ne devez pas publier de contenus faux, trompeurs, illicites, discriminatoires, injurieux ou portant atteinte aux droits d'autrui.
 3. N'utilisez pas la messagerie de Stoway pour du spam, des escroqueries, ou pour attirer des utilisateurs vers des transactions hors plateforme destinées à les frauder.
+4. La messagerie entre un Hôte et un Locataire n'est possible qu'une fois que l'Hôte a accepté une demande de réservation. Les conversations commencées avant cette règle sont en lecture seule.
 
 ## 8. Signalements et modération
 
@@ -703,7 +749,7 @@ Les présentes Conditions sont disponibles en portugais, en anglais et en franç
 
 # Politique de confidentialité
 
-Date d'entrée en vigueur : 26 décembre 2026
+Date d'entrée en vigueur : 11 décembre 2026
 
 ## 1. Responsable du traitement
 
@@ -713,14 +759,17 @@ Vos données personnelles sont traitées sous la responsabilité de Stoway, bas�
 
 | Données | Quand | Visibles par |
 | --- | --- | --- |
-| Nom, adresse email, mot de passe (stocké sous forme chiffrée) | Création de votre compte | Votre nom : les utilisateurs avec qui vous échangez. Votre email : nous seuls |
+| Nom, adresse email, mot de passe (stocké sous forme chiffrée) | Création de votre compte | Votre vrai nom : uniquement l'autre personne d'une réservation acceptée par l'Hôte. Tous les autres voient un nom d'affichage aléatoire (par ex. « CalmOtter42 »). Votre email : nous seuls |
+| Comment vous avez connu Stoway (flyer, groupe WhatsApp, ami ou famille, plateforme de quartier, ou votre propre réponse) | Inscription | Nous seuls |
 | Détails de l'annonce : titre, description, type, surface, prix, quartier, photos | Publication d'un espace | Tout le monde, y compris les visiteurs sans compte |
-| Adresse de l'espace | Publication d'un espace | Nous seuls. La carte publique affiche un emplacement approximatif, volontairement décalé de l'adresse réelle |
-| Messages, et nom de l'annonce concernée | Échanges avec un autre utilisateur | Vous et l'autre utilisateur ; nous, lors du traitement d'un signalement ou d'une demande légale |
+| Adresse exacte de l'espace, stockée dans une table protégée distincte | Publication d'un espace | Nous, l'Hôte et les Locataires dont l'Hôte a accepté la réservation. La carte publique n'affiche qu'un emplacement approximatif, volontairement décalé de l'adresse réelle |
+| Demandes de réservation : annonce, Hôte, Locataire, dates, prix, statut (en attente, acceptée, refusée, retirée) et heure de la décision | Envoi d'une demande de réservation ou réponse à celle-ci | L'Hôte, le Locataire et nous |
+| Messages, et nom de l'annonce concernée | Échanges avec un autre utilisateur. La messagerie n'est possible entre un Hôte et un Locataire qu'une fois une réservation acceptée | Vous et l'autre utilisateur ; nous, lors du traitement d'un signalement ou d'une demande légale |
 | Favoris | Enregistrement d'une annonce | Vous seul |
 | Signalements envoyés, et nos décisions | Signalement d'un contenu, ou signalement de votre contenu | Nous ; l'utilisateur signalé reçoit le motif de toute mesure |
 | Données techniques : adresse IP, navigateur, appareil, horodatages, journaux d'erreurs | Visite du site | Nous et nos hébergeurs |
 | Préférence de langue | Choix d'une langue | Stockée uniquement dans votre navigateur |
+| Votre position approximative (facultatif) | Ouverture de la carte et autorisation de l'accès à la position dans votre navigateur | Personne. Elle est utilisée uniquement dans votre navigateur pour centrer la carte, et ne nous est ni envoyée ni stockée |
 
 Nous ne collectons ni données de paiement, ni pièces d'identité, ni catégories particulières de données. Ne mettez pas d'informations sensibles (santé, numéros d'identité, coordonnées bancaires) dans les annonces ou les messages.
 
@@ -728,8 +777,13 @@ Nous ne collectons ni données de paiement, ni pièces d'identité, ni catégori
 
 | Finalité | Base légale (RGPD, art. 6) |
 | --- | --- |
-| Créer et gérer votre compte ; publier des annonces ; permettre aux Hôtes et aux Locataires de se contacter | Contrat (art. 6, par. 1, b)) |
+| Créer et gérer votre compte ; publier des annonces ; traiter les demandes de réservation ; permettre aux Hôtes et aux Locataires de se contacter une fois une réservation acceptée | Contrat (art. 6, par. 1, b)) |
+| Communiquer l'adresse exacte et les vrais noms à l'autre partie une fois une réservation acceptée | Contrat |
+| Rappeler aux Locataires, sur le site, que leur réservation arrive à son terme, pour qu'ils puissent la prolonger | Contrat |
 | Afficher les annonces sur une carte, en convertissant l'adresse en coordonnées approximatives | Contrat |
+| Centrer la carte sur votre ville, si vous autorisez l'accès à votre position | Votre consentement, donné via la demande d'autorisation de votre navigateur (art. 6, par. 1, a)) |
+| Traduire automatiquement les titres et descriptions des annonces dans la langue du visiteur | Intérêt légitime à permettre aux visiteurs de lire toutes les annonces (art. 6, par. 1, f)) |
+| Mesurer quels canaux amènent de nouveaux utilisateurs, à partir de la question posée à l'inscription | Intérêt légitime à consacrer notre temps aux canaux qui fonctionnent |
 | Sécuriser le site ; prévenir la fraude, le spam et les abus ; modérer les contenus et traiter les signalements | Intérêt légitime à une plateforme sûre (art. 6, par. 1, f)) |
 | Répondre à vos questions et réclamations | Contrat, ou intérêt légitime |
 | Respecter la loi : obligations du règlement sur les services numériques, règles fiscales, demandes des autorités | Obligation légale (art. 6, par. 1, c)) |
@@ -747,8 +801,9 @@ Nous faisons appel aux prestataires suivants (sous-traitants), liés par des acc
 | --- | --- | --- |
 | Supabase Inc. | Base de données, comptes utilisateurs, stockage des photos, messagerie en temps réel | Données stockées dans l'Union européenne ; société américaine |
 | Cloudflare Inc. | Hébergement, diffusion et sécurité du site | Réseau mondial ; société américaine |
-| Hyperknot Software Kft. (OpenFreeMap) | Tuiles de la carte affichée sur le site | Hongrie (UE) |
+| Hyperknot Software Kft. (OpenFreeMap) | Tuiles de la carte affichée sur le site. Si vous autorisez l'accès à votre position, les tuiles chargées pour votre zone peuvent indiquer au prestataire votre position approximative, avec votre adresse IP | Hongrie (UE) |
 | OpenStreetMap Foundation (Nominatim) | Convertit l'adresse de l'Hôte en coordonnées sur la carte | Royaume-Uni |
+| Translated srl (MyMemory) | Traduit automatiquement les titres et descriptions des annonces dans la langue du visiteur. Il reçoit le texte de l'annonce et l'adresse IP du visiteur | Italie (UE) |
 | Google (Gmail) | Notre adresse email de contact | UE et États-Unis |
 | Resend Inc. | Nous transmet par email chaque signalement envoyé sur le site | États-Unis |
 
@@ -766,13 +821,19 @@ Nous n'utilisons aucun cookie publicitaire ni de mesure d'audience. Nous ne stoc
 | --- | --- | --- |
 | Session de connexion Supabase (stockage local du navigateur) | Vous garder connecté | Jusqu'à votre déconnexion |
 | Préférence de langue (stockage local du navigateur) | Mémoriser la langue choisie | Jusqu'à ce que vous l'effaciez |
+| Cache de traduction (stockage local du navigateur) | Conserver les textes d'annonces traduits pour ne pas les retraduire | Jusqu'à ce que vous l'effaciez |
 
 Ces éléments étant strictement nécessaires, ils ne requièrent pas votre consentement en vertu du § 25 de la loi allemande sur la protection des données dans les télécommunications et les services numériques (TDDDG). Si nous ajoutons un jour des outils de mesure d'audience ou de marketing, nous vous demanderons d'abord votre consentement et mettrons à jour cette politique.
+
+Nous ne stockons aucune donnée de localisation. Si vous autorisez l'accès à votre position, c'est votre navigateur, et non Stoway, qui mémorise ce choix.
 
 ## 7. Durée de conservation
 
 - **Compte, annonces, favoris :** jusqu'à la suppression de votre compte. La suppression du compte efface vos annonces, photos et favoris.
 - **Messages :** tant que les comptes des deux participants existent. Lorsque l'un des participants supprime son compte, la conversation est supprimée pour les deux.
+- **Adresse exacte de l'espace :** jusqu'à la suppression de l'annonce. L'adresse est supprimée avec son annonce.
+- **Demandes de réservation :** demandes refusées ou retirées pendant 6 mois. Réservations acceptées pendant 3 ans après la fin de la réservation, afin que chaque partie puisse faire valoir une réclamation, sauf si le droit fiscal nous impose de les conserver plus longtemps.
+- **Comment vous avez connu Stoway :** jusqu'à la suppression de votre compte.
 - **Signalements et décisions de modération :** 6 mois après la clôture du dossier, ou plus si nécessaire pour une action en justice.
 - **Journaux techniques :** 30 jours au maximum.
 - **Données nécessaires à des actions en justice ou à des obligations légales :** aussi longtemps que la loi l'exige, par exemple jusqu'à 3 ans pour les actions civiles, ou davantage pour les documents fiscaux.
@@ -788,6 +849,8 @@ Vous pouvez nous demander :
 5. **Opposition :** de cesser les traitements fondés sur l'intérêt légitime
 6. **Portabilité :** de vous transmettre vos données, ou à un autre service, dans un format courant
 7. **Retrait du consentement :** à tout moment, pour tout traitement fondé sur le consentement
+
+Vous pouvez refuser ou retirer l'accès à votre position à tout moment dans les paramètres de votre navigateur. La carte fonctionne toujours et s'ouvre sur Munich.
 
 Écrivez à stoway.support@gmail.com. Nous répondons sous un mois, gratuitement. Nous pouvons vous demander de confirmer d'abord votre identité.
 
