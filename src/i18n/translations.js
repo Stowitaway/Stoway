@@ -49,7 +49,7 @@ export const translations = {
     contactComplaints: "You can also file a complaint in the electronic complaints book (Livro de Reclamações).",
     backToListings: "← Back to listings",
     howTitle: "How it works",
-    footer: { howItWorks: "How it works", madeIn: "Made in Lisbon" },
+    footer: { howItWorks: "How it works", madeIn: "Made in Munich" },
     report: {
       button: "Report",
       titleListing: "Report this listing",
@@ -285,7 +285,7 @@ export const translations = {
     contactComplaints: "Pode também apresentar uma reclamação no Livro de Reclamações Eletrónico.",
     backToListings: "← Voltar aos anúncios",
     howTitle: "Como funciona",
-    footer: { howItWorks: "Como funciona", madeIn: "Feito em Lisboa" },
+    footer: { howItWorks: "Como funciona", madeIn: "Feito em Munique" },
     report: {
       button: "Denunciar",
       titleListing: "Denunciar este anúncio",
@@ -521,7 +521,7 @@ export const translations = {
     contactComplaints: "Sie können eine Beschwerde auch im elektronischen Beschwerdebuch (Livro de Reclamações) einreichen.",
     backToListings: "← Zurück zu den Inseraten",
     howTitle: "So funktioniert's",
-    footer: { howItWorks: "So funktioniert's", madeIn: "Gemacht in Lissabon" },
+    footer: { howItWorks: "So funktioniert's", madeIn: "Gemacht in München" },
     report: {
       button: "Melden",
       titleListing: "Dieses Inserat melden",
@@ -757,7 +757,7 @@ export const translations = {
     contactComplaints: "Puoi anche presentare un reclamo nel libro dei reclami elettronico (Livro de Reclamações).",
     backToListings: "← Torna agli annunci",
     howTitle: "Come funziona",
-    footer: { howItWorks: "Come funziona", madeIn: "Fatto a Lisbona" },
+    footer: { howItWorks: "Come funziona", madeIn: "Fatto a Monaco di Baviera" },
     report: {
       button: "Segnala",
       titleListing: "Segnala questo annuncio",
@@ -993,7 +993,7 @@ export const translations = {
     contactComplaints: "Vous pouvez aussi déposer une réclamation dans le registre électronique des réclamations (Livro de Reclamações).",
     backToListings: "← Retour aux annonces",
     howTitle: "Comment ça marche",
-    footer: { howItWorks: "Comment ça marche", madeIn: "Fait à Lisbonne" },
+    footer: { howItWorks: "Comment ça marche", madeIn: "Fait à Munich" },
     report: {
       button: "Signaler",
       titleListing: "Signaler cette annonce",

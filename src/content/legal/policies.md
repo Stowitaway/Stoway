@@ -3,7 +3,7 @@ Stoway legal texts: Terms of Service + Privacy Policy + Community Commitment & N
 Each language block starts with a marker comment line "lang:en", "lang:pt" or "lang:fr" (do not remove the markers).
 The site splits this file on those markers and shows the block for the current language.
 German and Italian visitors see the English version.
-Effective date: 9 October 2026 (Terms, Privacy); 13 October 2026 (Nondiscrimination). When a text changes, update its date in all three languages. If the Nondiscrimination Policy changes materially, also bump COMMUNITY_AGREEMENT_VERSION in src/lib/legal.jsx so Stowkeepers re-accept.
+Effective date: 26 December 2026 (Terms, Privacy); 13 October 2026 (Nondiscrimination). When a text changes, update its date in all three languages. If the Nondiscrimination Policy changes materially, also bump COMMUNITY_AGREEMENT_VERSION in src/lib/legal.jsx so Stowkeepers re-accept.
 TODO before publishing: confirm the Supabase project region is in the EU (Supabase dashboard > Project Settings > General).
 -->
 
@@ -11,11 +11,11 @@ TODO before publishing: confirm the Supabase project region is in the EU (Supaba
 
 # Terms of Service
 
-Effective date: 9 October 2026
+Effective date: 26 December 2026
 
 ## 1. Who we are
 
-Stoway (stoway.net) is based in Lisbon, Portugal ("Stoway", "we"). Contact: [stoway.support@gmail.com](mailto:stoway.support@gmail.com). By creating an account or using the site, you accept these Terms. If you do not accept them, do not use Stoway.
+Stoway (stoway.net) is based in Munich, Germany ("Stoway", "we"). From February 2027, Stoway is operated by a German civil-law partnership (GbR), which we later plan to convert into a limited company (UG). Contact: [stoway.support@gmail.com](mailto:stoway.support@gmail.com). By creating an account or using the site, you accept these Terms. If you do not accept them, do not use Stoway.
 
 ## 2. What Stoway is — and is not
 
@@ -75,7 +75,7 @@ Do not use a space as a living space, a workshop, or for any business activity t
 1. Anyone can report a listing, a message or a user they believe is illegal or breaks these Terms, using the Report button or by writing to stoway.support@gmail.com. Include where the content is and why you think it is illegal.
 2. We review reports promptly, and may remove content, limit visibility, or suspend or close accounts.
 3. If we restrict your content or account, we will tell you what we did and why, and how to contest it, unless the law prevents us. You can reply to that notice to ask us to review the decision.
-4. Our point of contact for users and authorities under the EU Digital Services Act is stoway.support@gmail.com. We communicate in Portuguese, English and French.
+4. Our point of contact for users and authorities under the EU Digital Services Act is stoway.support@gmail.com. We communicate in German, English and French.
 
 ## 9. Suspension and termination
 
@@ -86,7 +86,7 @@ We may suspend or close an account, with notice where reasonable, if the user br
 1. Because Stoway only connects Hosts and Renters, **we are not liable for loss, theft or damage to stored items, for the condition of any space, or for the acts or omissions of any user**, including breach of a rental agreement between them. Responsibility for stored items lies with the Host, as set out in section 4.6.
 2. Stoway is provided "as is". We do not promise it will be uninterrupted or error-free.
 3. To the extent the law allows, our total liability to you for any claim related to Stoway is limited to the fees you paid us in the 12 months before the claim, or €100 if you paid none.
-4. Nothing in these Terms limits our liability for death or personal injury caused by our negligence, for fraud, for intent or gross negligence, or any other liability that cannot be limited under Portuguese or EU law, including your statutory rights as a consumer.
+4. Nothing in these Terms limits our liability for death or personal injury caused by our negligence, for fraud, for intent or gross negligence, or any other liability that cannot be limited under German or EU law, including your statutory rights as a consumer.
 
 ## 11. Indemnity
 
@@ -103,24 +103,23 @@ We may update these Terms. We will give at least 15 days' notice of material cha
 ## 14. Complaints and dispute resolution
 
 1. Contact us first at stoway.support@gmail.com. We aim to reply within 15 working days.
-2. You can also use the electronic complaints book (Livro de Reclamações) at [livroreclamacoes.pt](https://www.livroreclamacoes.pt).
-3. As a consumer, you can bring a dispute to an alternative dispute resolution body: the Centro Nacional de Informação e Arbitragem de Conflitos de Consumo (CNIACC), [cniacc.pt](https://www.cniacc.pt), or the consumer arbitration centre for your area. More information is on the Portal do Consumidor ([consumidor.gov.pt](https://www.consumidor.gov.pt)).
+2. We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board (Verbraucherschlichtungsstelle).
 
 ## 15. Governing law
 
-These Terms are governed by Portuguese law. Courts in Lisbon have jurisdiction, without affecting a consumer's right to sue in the courts of their place of residence or to rely on the mandatory consumer protections of their country.
+These Terms are governed by German law. Courts in Munich have jurisdiction, without affecting a consumer's right to sue in the courts of their place of residence or to rely on the mandatory consumer protections of their country.
 
 ## 16. Languages
 
-These Terms are available in Portuguese, English and French. If there is a conflict, the Portuguese version prevails.
+These Terms are available in Portuguese, English and French. Whatever the language, they are governed by German law (section 15). If there is a conflict, the Portuguese version prevails.
 
 # Privacy Policy
 
-Effective date: 9 October 2026
+Effective date: 26 December 2026
 
 ## 1. Who is responsible
 
-Your personal data is controlled by Stoway, based in Lisbon, Portugal. For anything about your data, write to [stoway.support@gmail.com](mailto:stoway.support@gmail.com). We have not appointed a Data Protection Officer, as we are not required to.
+Your personal data is controlled by Stoway, based in Munich, Germany (from February 2027 a German civil-law partnership (GbR), later a limited company (UG)). For anything about your data, write to [stoway.support@gmail.com](mailto:stoway.support@gmail.com). We have not appointed a Data Protection Officer, as we are not required to.
 
 ## 2. What we collect
 
@@ -180,7 +179,7 @@ We use no advertising or analytics cookies. We store in your browser only what t
 | Supabase login session (browser local storage) | Keeps you signed in | Until you sign out |
 | Language preference (browser local storage) | Remembers your chosen language | Until you clear it |
 
-Because these are strictly necessary, they do not require your consent under Portuguese law (Lei 41/2004). If we ever add analytics or marketing tools, we will ask for your consent first and update this policy.
+Because these are strictly necessary, they do not require your consent under § 25 of the German Telecommunications Digital Services Data Protection Act (TDDDG). If we ever add analytics or marketing tools, we will ask for your consent first and update this policy.
 
 ## 7. How long we keep it
 
@@ -204,11 +203,11 @@ You can ask us to:
 
 Write to stoway.support@gmail.com. We reply within one month, free of charge. We may ask you to confirm your identity first.
 
-You also have the right to complain to the Portuguese data protection authority, the Comissão Nacional de Proteção de Dados (CNPD), at [cnpd.pt](https://www.cnpd.pt), or to the authority in your country of residence.
+You also have the right to complain to the Bavarian data protection authority, the Bayerisches Landesamt für Datenschutzaufsicht (BayLDA), at [lda.bayern.de](https://www.lda.bayern.de), or to the authority in your country of residence.
 
 ## 9. Security
 
-Data is encrypted in transit (HTTPS). Database access is restricted per user, so only participants can read their own conversations and only Hosts can edit their own listings. Passwords are stored hashed. No system is perfectly secure: if a breach puts your rights at risk, we will notify the CNPD within 72 hours and tell you without undue delay where the law requires.
+Data is encrypted in transit (HTTPS). Database access is restricted per user, so only participants can read their own conversations and only Hosts can edit their own listings. Passwords are stored hashed. No system is perfectly secure: if a breach puts your rights at risk, we will notify the BayLDA within 72 hours and tell you without undue delay where the law requires.
 
 ## 10. Age
 
@@ -306,11 +305,11 @@ Without accepting this commitment, you can't list or manage spaces on Stoway. Yo
 
 # Termos de Serviço
 
-Data de entrada em vigor: 9 de outubro de 2026
+Data de entrada em vigor: 26 de dezembro de 2026
 
 ## 1. Quem somos
 
-A Stoway (stoway.net) está sediada em Lisboa, Portugal («Stoway», «nós»). Contacto: [stoway.support@gmail.com](mailto:stoway.support@gmail.com). Ao criar uma conta ou utilizar o site, aceita estes Termos. Se não os aceitar, não utilize a Stoway.
+A Stoway (stoway.net) está sediada em Munique, Alemanha («Stoway», «nós»). A partir de fevereiro de 2027, a Stoway é explorada por uma sociedade civil de direito alemão (GbR), que pretendemos converter mais tarde numa sociedade de responsabilidade limitada (UG). Contacto: [stoway.support@gmail.com](mailto:stoway.support@gmail.com). Ao criar uma conta ou utilizar o site, aceita estes Termos. Se não os aceitar, não utilize a Stoway.
 
 ## 2. O que a Stoway é — e o que não é
 
@@ -370,7 +369,7 @@ Não utilize um espaço como habitação, oficina ou para qualquer atividade com
 1. Qualquer pessoa pode denunciar um anúncio, uma mensagem ou um utilizador que considere ilegal ou contrário a estes Termos, através do botão Denunciar ou escrevendo para stoway.support@gmail.com. Indique onde está o conteúdo e porque considera que é ilegal.
 2. Analisamos as denúncias com rapidez e podemos remover conteúdos, limitar a sua visibilidade ou suspender ou encerrar contas.
 3. Se restringirmos o seu conteúdo ou a sua conta, informamos o que fizemos, porquê e como pode contestar, salvo se a lei o impedir. Pode responder a essa notificação para nos pedir que revejamos a decisão.
-4. O nosso ponto de contacto para utilizadores e autoridades ao abrigo do Regulamento dos Serviços Digitais da UE é stoway.support@gmail.com. Comunicamos em português, inglês e francês.
+4. O nosso ponto de contacto para utilizadores e autoridades ao abrigo do Regulamento dos Serviços Digitais da UE é stoway.support@gmail.com. Comunicamos em alemão, inglês e francês.
 
 ## 9. Suspensão e encerramento
 
@@ -381,7 +380,7 @@ Podemos suspender ou encerrar uma conta, com aviso prévio quando razoável, se 
 1. Uma vez que a Stoway apenas põe Anfitriões e Locatários em contacto, **não somos responsáveis pela perda, furto ou dano de bens armazenados, pelo estado de qualquer espaço, nem por atos ou omissões de qualquer utilizador**, incluindo o incumprimento de um contrato de arrendamento entre eles. A responsabilidade pelos bens armazenados cabe ao Anfitrião, nos termos da secção 4.6.
 2. A Stoway é disponibilizada «tal como está». Não garantimos que funcione sem interrupções ou erros.
 3. Na medida permitida por lei, a nossa responsabilidade total perante si por qualquer reclamação relacionada com a Stoway está limitada aos montantes que nos pagou nos 12 meses anteriores à reclamação, ou a 100 € se não tiver pago nada.
-4. Nada nestes Termos limita a nossa responsabilidade por morte ou danos pessoais causados por negligência nossa, por fraude, por dolo ou culpa grave, ou qualquer outra responsabilidade que não possa ser limitada ao abrigo da lei portuguesa ou da UE, incluindo os seus direitos legais enquanto consumidor.
+4. Nada nestes Termos limita a nossa responsabilidade por morte ou danos pessoais causados por negligência nossa, por fraude, por dolo ou culpa grave, ou qualquer outra responsabilidade que não possa ser limitada ao abrigo da lei alemã ou da UE, incluindo os seus direitos legais enquanto consumidor.
 
 ## 11. Indemnização
 
@@ -398,24 +397,23 @@ Podemos atualizar estes Termos. Avisaremos com pelo menos 15 dias de antecedênc
 ## 14. Reclamações e resolução de litígios
 
 1. Contacte-nos primeiro através de stoway.support@gmail.com. Procuramos responder no prazo de 15 dias úteis.
-2. Pode também utilizar o Livro de Reclamações Eletrónico em [livroreclamacoes.pt](https://www.livroreclamacoes.pt).
-3. Enquanto consumidor, pode submeter um litígio a uma entidade de resolução alternativa de litígios: o Centro Nacional de Informação e Arbitragem de Conflitos de Consumo (CNIACC), [cniacc.pt](https://www.cniacc.pt), ou o centro de arbitragem de conflitos de consumo da sua área. Mais informações no Portal do Consumidor ([consumidor.gov.pt](https://www.consumidor.gov.pt)).
+2. Não somos obrigados nem estamos dispostos a participar em procedimentos de resolução de litígios perante uma entidade de arbitragem de consumo (Verbraucherschlichtungsstelle).
 
 ## 15. Lei aplicável
 
-Estes Termos regem-se pela lei portuguesa. São competentes os tribunais de Lisboa, sem prejuízo do direito do consumidor de recorrer aos tribunais do seu local de residência ou de invocar as normas imperativas de proteção do consumidor do seu país.
+Estes Termos regem-se pela lei alemã. São competentes os tribunais de Munique, sem prejuízo do direito do consumidor de recorrer aos tribunais do seu local de residência ou de invocar as normas imperativas de proteção do consumidor do seu país.
 
 ## 16. Línguas
 
-Estes Termos estão disponíveis em português, inglês e francês. Em caso de divergência, prevalece a versão portuguesa.
+Estes Termos estão disponíveis em português, inglês e francês. Seja qual for a língua, regem-se pela lei alemã (secção 15). Em caso de divergência, prevalece a versão portuguesa.
 
 # Política de Privacidade
 
-Data de entrada em vigor: 9 de outubro de 2026
+Data de entrada em vigor: 26 de dezembro de 2026
 
 ## 1. Quem é o responsável
 
-Os seus dados pessoais são tratados sob a responsabilidade da Stoway, sediada em Lisboa, Portugal. Para qualquer questão sobre os seus dados, escreva para [stoway.support@gmail.com](mailto:stoway.support@gmail.com). Não designámos um Encarregado de Proteção de Dados, por não sermos obrigados a fazê-lo.
+Os seus dados pessoais são tratados sob a responsabilidade da Stoway, sediada em Munique, Alemanha (a partir de fevereiro de 2027, uma sociedade civil de direito alemão (GbR), mais tarde uma sociedade de responsabilidade limitada (UG)). Para qualquer questão sobre os seus dados, escreva para [stoway.support@gmail.com](mailto:stoway.support@gmail.com). Não designámos um Encarregado de Proteção de Dados, por não sermos obrigados a fazê-lo.
 
 ## 2. Que dados recolhemos
 
@@ -475,7 +473,7 @@ Não utilizamos cookies de publicidade nem de análise. Guardamos no seu navegad
 | Sessão de início de sessão Supabase (armazenamento local do navegador) | Mantém a sua sessão iniciada | Até terminar a sessão |
 | Preferência de idioma (armazenamento local do navegador) | Lembra o idioma escolhido | Até a apagar |
 
-Por serem estritamente necessários, não exigem o seu consentimento ao abrigo da lei portuguesa (Lei n.º 41/2004). Se um dia adicionarmos ferramentas de análise ou de marketing, pediremos primeiro o seu consentimento e atualizaremos esta política.
+Por serem estritamente necessários, não exigem o seu consentimento ao abrigo do § 25 da lei alemã de proteção de dados nas telecomunicações e serviços digitais (TDDDG). Se um dia adicionarmos ferramentas de análise ou de marketing, pediremos primeiro o seu consentimento e atualizaremos esta política.
 
 ## 7. Durante quanto tempo os conservamos
 
@@ -499,11 +497,11 @@ Pode pedir-nos que:
 
 Escreva para stoway.support@gmail.com. Respondemos no prazo de um mês, gratuitamente. Podemos pedir-lhe que confirme primeiro a sua identidade.
 
-Tem também o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD), em [cnpd.pt](https://www.cnpd.pt), ou à autoridade de controlo do seu país de residência.
+Tem também o direito de apresentar reclamação à autoridade de proteção de dados da Baviera, o Bayerisches Landesamt für Datenschutzaufsicht (BayLDA), em [lda.bayern.de](https://www.lda.bayern.de), ou à autoridade de controlo do seu país de residência.
 
 ## 9. Segurança
 
-Os dados são cifrados em trânsito (HTTPS). O acesso à base de dados é restrito por utilizador: só os participantes podem ler as suas conversas e só os Anfitriões podem editar os seus anúncios. As palavras-passe são guardadas de forma cifrada. Nenhum sistema é totalmente seguro: se uma violação de dados puser em risco os seus direitos, notificaremos a CNPD no prazo de 72 horas e informá-lo-emos sem demora injustificada, quando a lei o exija.
+Os dados são cifrados em trânsito (HTTPS). O acesso à base de dados é restrito por utilizador: só os participantes podem ler as suas conversas e só os Anfitriões podem editar os seus anúncios. As palavras-passe são guardadas de forma cifrada. Nenhum sistema é totalmente seguro: se uma violação de dados puser em risco os seus direitos, notificaremos o BayLDA no prazo de 72 horas e informá-lo-emos sem demora injustificada, quando a lei o exija.
 
 ## 10. Idade
 
@@ -601,11 +599,11 @@ Sem aceitar este compromisso, não pode anunciar nem gerir espaços na Stoway. P
 
 # Conditions d'utilisation
 
-Date d'entrée en vigueur : 9 octobre 2026
+Date d'entrée en vigueur : 26 décembre 2026
 
 ## 1. Qui sommes-nous
 
-Stoway (stoway.net) est basé à Lisbonne, au Portugal (« Stoway », « nous »). Contact : [stoway.support@gmail.com](mailto:stoway.support@gmail.com). En créant un compte ou en utilisant le site, vous acceptez les présentes Conditions. Si vous ne les acceptez pas, n'utilisez pas Stoway.
+Stoway (stoway.net) est basé à Munich, en Allemagne (« Stoway », « nous »). À partir de février 2027, Stoway est exploité par une société civile de droit allemand (GbR), que nous prévoyons de transformer ensuite en société à responsabilité limitée (UG). Contact : [stoway.support@gmail.com](mailto:stoway.support@gmail.com). En créant un compte ou en utilisant le site, vous acceptez les présentes Conditions. Si vous ne les acceptez pas, n'utilisez pas Stoway.
 
 ## 2. Ce que Stoway est — et n'est pas
 
@@ -665,7 +663,7 @@ N'utilisez pas un espace comme logement, comme atelier, ou pour une activité co
 1. Toute personne peut signaler une annonce, un message ou un utilisateur qu'elle estime illicite ou contraire aux présentes Conditions, via le bouton Signaler ou en écrivant à stoway.support@gmail.com. Indiquez où se trouve le contenu et pourquoi vous le jugez illicite.
 2. Nous examinons les signalements rapidement et pouvons retirer des contenus, en limiter la visibilité, ou suspendre ou fermer des comptes.
 3. Si nous restreignons votre contenu ou votre compte, nous vous indiquerons ce que nous avons fait, pourquoi et comment le contester, sauf si la loi nous en empêche. Vous pouvez répondre à cette notification pour nous demander de réexaminer la décision.
-4. Notre point de contact pour les utilisateurs et les autorités au titre du règlement européen sur les services numériques est stoway.support@gmail.com. Nous communiquons en portugais, en anglais et en français.
+4. Notre point de contact pour les utilisateurs et les autorités au titre du règlement européen sur les services numériques est stoway.support@gmail.com. Nous communiquons en allemand, en anglais et en français.
 
 ## 9. Suspension et résiliation
 
@@ -676,7 +674,7 @@ Nous pouvons suspendre ou fermer un compte, avec préavis lorsque cela est raiso
 1. Stoway se limitant à mettre en relation Hôtes et Locataires, **nous ne sommes pas responsables de la perte, du vol ou de la détérioration des biens stockés, de l'état d'un espace, ni des actes ou omissions d'un utilisateur**, y compris la violation d'un contrat de location entre eux. La responsabilité des biens stockés incombe à l'Hôte, conformément à la section 4.6.
 2. Stoway est fourni « en l'état ». Nous ne garantissons pas un fonctionnement sans interruption ni erreur.
 3. Dans la mesure permise par la loi, notre responsabilité totale envers vous pour toute réclamation liée à Stoway est limitée aux frais que vous nous avez versés au cours des 12 mois précédant la réclamation, ou à 100 € si vous n'avez rien versé.
-4. Rien dans les présentes Conditions ne limite notre responsabilité en cas de décès ou de dommage corporel causé par notre négligence, de fraude, de faute intentionnelle ou de faute lourde, ni toute autre responsabilité qui ne peut être limitée en droit portugais ou européen, y compris vos droits légaux en tant que consommateur.
+4. Rien dans les présentes Conditions ne limite notre responsabilité en cas de décès ou de dommage corporel causé par notre négligence, de fraude, de faute intentionnelle ou de faute lourde, ni toute autre responsabilité qui ne peut être limitée en droit allemand ou européen, y compris vos droits légaux en tant que consommateur.
 
 ## 11. Indemnisation
 
@@ -693,24 +691,23 @@ Nous pouvons mettre à jour les présentes Conditions. Nous vous informerons au 
 ## 14. Réclamations et règlement des litiges
 
 1. Contactez-nous d'abord à stoway.support@gmail.com. Nous nous efforçons de répondre sous 15 jours ouvrés.
-2. Vous pouvez également utiliser le registre électronique des réclamations (Livro de Reclamações) sur [livroreclamacoes.pt](https://www.livroreclamacoes.pt).
-3. En tant que consommateur, vous pouvez soumettre un litige à un organisme de règlement extrajudiciaire : le Centro Nacional de Informação e Arbitragem de Conflitos de Consumo (CNIACC), [cniacc.pt](https://www.cniacc.pt), ou le centre d'arbitrage de la consommation de votre région. Plus d'informations sur le Portal do Consumidor ([consumidor.gov.pt](https://www.consumidor.gov.pt)).
+2. Nous ne sommes ni obligés ni disposés à participer à une procédure de règlement des litiges devant un organisme de médiation de la consommation (Verbraucherschlichtungsstelle).
 
 ## 15. Droit applicable
 
-Les présentes Conditions sont régies par le droit portugais. Les tribunaux de Lisbonne sont compétents, sans préjudice du droit du consommateur d'agir devant les tribunaux de son lieu de résidence ou d'invoquer les dispositions impératives de protection des consommateurs de son pays.
+Les présentes Conditions sont régies par le droit allemand. Les tribunaux de Munich sont compétents, sans préjudice du droit du consommateur d'agir devant les tribunaux de son lieu de résidence ou d'invoquer les dispositions impératives de protection des consommateurs de son pays.
 
 ## 16. Langues
 
-Les présentes Conditions sont disponibles en portugais, en anglais et en français. En cas de divergence, la version portugaise prévaut.
+Les présentes Conditions sont disponibles en portugais, en anglais et en français. Quelle que soit la langue, elles sont régies par le droit allemand (section 15). En cas de divergence, la version portugaise prévaut.
 
 # Politique de confidentialité
 
-Date d'entrée en vigueur : 9 octobre 2026
+Date d'entrée en vigueur : 26 décembre 2026
 
 ## 1. Responsable du traitement
 
-Vos données personnelles sont traitées sous la responsabilité de Stoway, basé à Lisbonne, au Portugal. Pour toute question concernant vos données, écrivez à [stoway.support@gmail.com](mailto:stoway.support@gmail.com). Nous n'avons pas désigné de délégué à la protection des données, car nous n'y sommes pas tenus.
+Vos données personnelles sont traitées sous la responsabilité de Stoway, basé à Munich, en Allemagne (à partir de février 2027, une société civile de droit allemand (GbR), puis une société à responsabilité limitée (UG)). Pour toute question concernant vos données, écrivez à [stoway.support@gmail.com](mailto:stoway.support@gmail.com). Nous n'avons pas désigné de délégué à la protection des données, car nous n'y sommes pas tenus.
 
 ## 2. Données collectées
 
@@ -770,7 +767,7 @@ Nous n'utilisons aucun cookie publicitaire ni de mesure d'audience. Nous ne stoc
 | Session de connexion Supabase (stockage local du navigateur) | Vous garder connecté | Jusqu'à votre déconnexion |
 | Préférence de langue (stockage local du navigateur) | Mémoriser la langue choisie | Jusqu'à ce que vous l'effaciez |
 
-Ces éléments étant strictement nécessaires, ils ne requièrent pas votre consentement en droit portugais (Lei n.º 41/2004). Si nous ajoutons un jour des outils de mesure d'audience ou de marketing, nous vous demanderons d'abord votre consentement et mettrons à jour cette politique.
+Ces éléments étant strictement nécessaires, ils ne requièrent pas votre consentement en vertu du § 25 de la loi allemande sur la protection des données dans les télécommunications et les services numériques (TDDDG). Si nous ajoutons un jour des outils de mesure d'audience ou de marketing, nous vous demanderons d'abord votre consentement et mettrons à jour cette politique.
 
 ## 7. Durée de conservation
 
@@ -794,11 +791,11 @@ Vous pouvez nous demander :
 
 Écrivez à stoway.support@gmail.com. Nous répondons sous un mois, gratuitement. Nous pouvons vous demander de confirmer d'abord votre identité.
 
-Vous avez également le droit d'introduire une réclamation auprès de l'autorité portugaise de protection des données, la Comissão Nacional de Proteção de Dados (CNPD), sur [cnpd.pt](https://www.cnpd.pt), ou auprès de l'autorité de votre pays de résidence (en France, la CNIL).
+Vous avez également le droit d'introduire une réclamation auprès de l'autorité bavaroise de protection des données, le Bayerisches Landesamt für Datenschutzaufsicht (BayLDA), sur [lda.bayern.de](https://www.lda.bayern.de), ou auprès de l'autorité de votre pays de résidence (en France, la CNIL).
 
 ## 9. Sécurité
 
-Les données sont chiffrées en transit (HTTPS). L'accès à la base de données est restreint par utilisateur : seuls les participants peuvent lire leurs conversations et seuls les Hôtes peuvent modifier leurs annonces. Les mots de passe sont stockés sous forme chiffrée. Aucun système n'est parfaitement sûr : si une violation de données menace vos droits, nous la notifierons à la CNPD dans les 72 heures et vous en informerons dans les meilleurs délais lorsque la loi l'exige.
+Les données sont chiffrées en transit (HTTPS). L'accès à la base de données est restreint par utilisateur : seuls les participants peuvent lire leurs conversations et seuls les Hôtes peuvent modifier leurs annonces. Les mots de passe sont stockés sous forme chiffrée. Aucun système n'est parfaitement sûr : si une violation de données menace vos droits, nous la notifierons au BayLDA dans les 72 heures et vous en informerons dans les meilleurs délais lorsque la loi l'exige.
 
 ## 10. Âge
 
