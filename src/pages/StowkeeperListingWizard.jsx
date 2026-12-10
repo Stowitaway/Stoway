@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import logo from "../assets/brand/stoway-logo-blue.png";
 import { ROOM_TYPES, localizedText } from "../data/listings";
@@ -100,6 +100,30 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
 
   const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
 
+  // When editing, load the private exact address so the host can add or
+  // correct it (listings from before addresses were stored have none).
+  useEffect(() => {
+    if (!isEdit) return;
+    supabase
+      .from("listing_addresses")
+      .select("address")
+      .eq("listing_id", listing.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data) setForm((f) => (f.address ? f : { ...f, address: data.address }));
+      });
+  }, [isEdit, listing?.id]);
+
+  // The exact address lives in its own table, readable only by the host and
+  // by renters whose booking the host accepted. Never on the public listing.
+  const saveAddress = async (listingId, address) => {
+    if (!address.trim()) return;
+    const { error } = await supabase
+      .from("listing_addresses")
+      .upsert({ listing_id: listingId, owner_id: user.id, address: address.trim(), updated_at: new Date().toISOString() });
+    if (error) throw error;
+  };
+
   const handlePhotosAdd = (files) => {
     const newPhotos = files.map((file) => ({
       id: `new-${Date.now()}-${Math.random().toString(36).slice(2)}`,
@@ -168,6 +192,7 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
       if (isEdit) {
         const { data, error } = await supabase.from("listings").update(payload).eq("id", listing.id).select().single();
         if (error) throw error;
+        await saveAddress(listing.id, form.address);
         onDone(data, "updated");
       } else {
         const { data, error } = await supabase
@@ -186,6 +211,9 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
           .select()
           .single();
         if (error) throw error;
+        // The listing is already saved, so don't fail (and risk a duplicate
+        // on retry) if the address can't be: the host can add it by editing.
+        await saveAddress(data.id, `${form.address}, ${form.city}`).catch(() => {});
         onDone(data, "created");
       }
       navigate("/stowkeeper");
@@ -303,6 +331,14 @@ export default function StowkeeperListingWizard({ listing, onDone }) {
           </Field>
           <Field label={t("modal.fieldNeighbourhood")}>
             <Input type="text" value={form.neighbourhood} disabled readOnly />
+          </Field>
+          <Field label={t("modal.fieldExactAddress")} hint={t("modal.addressPrivacyHint")}>
+            <Input
+              type="text"
+              value={form.address}
+              onChange={update("address")}
+              placeholder={t("modal.addressPlaceholder")}
+            />
           </Field>
         </div>
       ),

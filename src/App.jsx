@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "./auth/AuthContext";
 import AuthModal from "./components/AuthModal";
+import BookingRequestModal from "./components/BookingRequestModal";
 import ChatModal from "./components/ChatModal";
 import FavoritesModal from "./components/FavoritesModal";
 import Footer from "./components/Footer";
@@ -13,6 +14,7 @@ import LegalPage from "./pages/LegalPage";
 import ContactPage from "./pages/ContactPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
 import AccountPage from "./pages/AccountPage";
+import MyBookingsPage from "./pages/MyBookingsPage";
 import StowkeeperDashboard from "./pages/StowkeeperDashboard";
 import StowkeeperListingWizard from "./pages/StowkeeperListingWizard";
 import BecomeStowkeeperModal from "./components/BecomeStowkeeperModal";
@@ -24,13 +26,14 @@ import { localizedText } from "./data/listings";
 import { useLanguage } from "./i18n/LanguageContext";
 import { navigate, usePath } from "./lib/navigation";
 import { supabase } from "./lib/supabaseClient";
-import { pseudonym } from "./lib/displayName";
+import { bookingsEndingSoon, formatDate } from "./lib/bookings";
 
 const PAGE_TITLES = {
   "/legal": "legalTitle",
   "/contact": "contactTitle",
   "/how-it-works": "howTitle",
   "/account": "account.settings",
+  "/bookings": "booking.myBookings",
   "/stowkeeper": "stowkeeper.dashboardTitle",
 };
 
@@ -60,6 +63,10 @@ function App() {
   const [showFavoritesModal, setShowFavoritesModal] = useState(false);
   const [editingListing, setEditingListing] = useState(null);
   const [showBecomeStowkeeper, setShowBecomeStowkeeper] = useState(false);
+  // { listing, extendsBooking? } while the booking request window is open.
+  const [bookingRequest, setBookingRequest] = useState(null);
+  const [myBookings, setMyBookings] = useState([]);
+  const [bookingsVersion, setBookingsVersion] = useState(0);
 
   // Stowkeepers must have accepted the current community commitment; bumping
   // COMMUNITY_AGREEMENT_VERSION asks everyone to accept it again.
@@ -73,7 +80,7 @@ function App() {
   }, [path, t]);
 
   useEffect(() => {
-    if (path === "/account" && !user) {
+    if ((path === "/account" || path === "/bookings") && !user) {
       navigate("/");
       setShowAuthModal(true);
     }
@@ -137,6 +144,22 @@ function App() {
       });
   }, [user]);
 
+  // The renter's bookings, for the "your booking ends soon, extend it"
+  // reminder (one of the measures against bypassing the platform).
+  useEffect(() => {
+    if (!user) {
+      setMyBookings([]);
+      return;
+    }
+    supabase
+      .from("bookings")
+      .select("*")
+      .eq("guest_id", user.id)
+      .then(({ data }) => setMyBookings(data ?? []));
+  }, [user, bookingsVersion]);
+
+  const endingSoon = bookingsEndingSoon(myBookings);
+
   const handleToggleFavorite = async (listing) => {
     if (!user) {
       setShowAuthModal(true);
@@ -199,41 +222,33 @@ function App() {
     }
   };
 
-  const handleRequest = async (listing) => {
+  // "Request" opens a booking request. Chat, real names and the exact
+  // address only unlock once the host accepts it.
+  const handleRequest = (listing) => {
     if (!user) {
       setShowAuthModal(true);
       return;
     }
     if (!listing.owner_id || listing.owner_id === user.id) return;
-
     setSelectedListing(null);
+    setBookingRequest({ listing });
+  };
 
-    const { data: existing } = await supabase
+  const handleExtend = (booking) => {
+    const listing = listings.find((l) => l.id === booking.listing_id);
+    if (!listing) return;
+    setBookingRequest({ listing, extendsBooking: booking });
+  };
+
+  // Conversations are created by the database when a host accepts a booking.
+  const openChatFor = async (listingId, guestId) => {
+    const { data } = await supabase
       .from("conversations")
-      .select("*")
-      .eq("listing_id", listing.id)
-      .eq("guest_id", user.id)
+      .select("id")
+      .eq("listing_id", listingId)
+      .eq("guest_id", guestId)
       .maybeSingle();
-
-    let conversation = existing;
-    if (!conversation) {
-      const { data: created, error } = await supabase
-        .from("conversations")
-        .insert({
-          listing_id: listing.id,
-          listing_title: localizedText(listing.title, "en"),
-          host_id: listing.owner_id,
-          host_name: pseudonym(listing.owner_id),
-          guest_id: user.id,
-          guest_name: pseudonym(user.id),
-        })
-        .select()
-        .single();
-      if (error) return;
-      conversation = created;
-    }
-
-    setChatConversationId(conversation.id);
+    setChatConversationId(data?.id ?? null);
     setShowChatModal(true);
   };
 
@@ -288,6 +303,8 @@ function App() {
         <HowItWorksPage onListSpaceClick={handleListSpaceClick} />
       ) : path === "/account" ? (
         <AccountPage />
+      ) : path === "/bookings" ? (
+        <MyBookingsPage onOpenChat={openChatFor} onExtend={handleExtend} refreshKey={bookingsVersion} />
       ) : path === "/stowkeeper/listing" ? (
         isStowkeeper && (
           <StowkeeperListingWizard
@@ -308,10 +325,31 @@ function App() {
               navigate("/stowkeeper/listing");
             }}
             onDeleteListing={handleDeleteListing}
+            onOpenChat={openChatFor}
           />
         )
       ) : (
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+          {endingSoon.map((booking) => (
+            <div
+              key={booking.id}
+              className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg p-4"
+              style={{ background: "var(--surface-brand-soft)", border: "var(--border-width-hairline) solid var(--border-brand)" }}
+            >
+              <p className="m-0" style={{ fontSize: "var(--text-sm)", color: "var(--text-strong)" }}>
+                {t("booking.reminder", { title: booking.listing_title, date: formatDate(booking.end_date, locale) })}
+              </p>
+              <div className="flex gap-2">
+                <Button variant="ghost" size="sm" onClick={() => navigate("/bookings")}>
+                  {t("booking.myBookings")}
+                </Button>
+                <Button variant="primary" size="sm" icon="calendar-plus" onClick={() => handleExtend(booking)}>
+                  {t("booking.extend")}
+                </Button>
+              </div>
+            </div>
+          ))}
+
           <div className="mb-4 flex items-center justify-between gap-4">
             <p className="m-0" style={{ fontSize: "var(--text-sm)", color: "var(--text-muted)" }}>
               {filteredListings.length}{" "}
@@ -463,6 +501,15 @@ function App() {
         <ChatModal
           initialConversationId={chatConversationId}
           onClose={() => setShowChatModal(false)}
+        />
+      )}
+
+      {bookingRequest && (
+        <BookingRequestModal
+          listing={bookingRequest.listing}
+          extendsBooking={bookingRequest.extendsBooking}
+          onClose={() => setBookingRequest(null)}
+          onSent={() => setBookingsVersion((v) => v + 1)}
         />
       )}
 

@@ -97,9 +97,11 @@ export default function Header({
                 heading={user.user_metadata?.full_name || user.email}
                 onSelect={(v) => {
                   if (v === "account") navigate("/account");
+                  if (v === "bookings") navigate("/bookings");
                   if (v === "out") signOut();
                 }}
                 items={[
+                  { value: "bookings", label: t("booking.myBookings"), icon: "calendar-check" },
                   { value: "account", label: t("account.settings"), icon: "gear" },
                   { value: "out", label: t("auth.logOut"), icon: "box-arrow-right" },
                 ]}

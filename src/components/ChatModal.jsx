@@ -3,6 +3,7 @@ import { useAuth } from "../auth/AuthContext";
 import { useLanguage } from "../i18n/LanguageContext";
 import { supabase } from "../lib/supabaseClient";
 import { IconButton } from "../design-system/components/core/IconButton";
+import { Icon } from "../design-system/components/core/Icon";
 import ReportModal from "./ReportModal";
 import { pseudonym } from "../lib/displayName";
 
@@ -19,6 +20,21 @@ export default function ChatModal({ initialConversationId, onClose }) {
   const [messageText, setMessageText] = useState("");
   const [sending, setSending] = useState(false);
   const [showReport, setShowReport] = useState(false);
+  const [sendError, setSendError] = useState("");
+  // "listingId:guestId" pairs with an accepted booking: only these chats show
+  // real names and accept new messages.
+  const [unlockedPairs, setUnlockedPairs] = useState(new Set());
+
+  useEffect(() => {
+    supabase
+      .from("bookings")
+      .select("listing_id, guest_id")
+      .or(`host_id.eq.${user.id},guest_id.eq.${user.id}`)
+      .in("status", ["accepted", "completed"])
+      .then(({ data }) => {
+        setUnlockedPairs(new Set((data ?? []).map((b) => `${b.listing_id}:${b.guest_id}`)));
+      });
+  }, [user.id]);
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
@@ -76,20 +92,29 @@ export default function ChatModal({ initialConversationId, onClose }) {
 
   const activeConversation = conversations.find((c) => c.id === activeId);
 
-  // Real names stay hidden: each side sees the other's random display name.
-  const otherPartyName = (conversation) =>
-    pseudonym(conversation.host_id === user.id ? conversation.guest_id : conversation.host_id);
+  const isUnlocked = (conversation) =>
+    unlockedPairs.has(`${conversation.listing_id}:${conversation.guest_id}`);
+
+  // Real names only once a booking is accepted; before that, each side sees
+  // the other's random display name.
+  const otherPartyName = (conversation) => {
+    const isHost = conversation.host_id === user.id;
+    if (isUnlocked(conversation)) return isHost ? conversation.guest_name : conversation.host_name;
+    return pseudonym(isHost ? conversation.guest_id : conversation.host_id);
+  };
 
   const handleSend = async (e) => {
     e.preventDefault();
     const body = messageText.trim();
     if (!body || !activeId) return;
     setSending(true);
+    setSendError("");
     const { error } = await supabase
       .from("messages")
       .insert({ conversation_id: activeId, sender_id: user.id, body });
     setSending(false);
-    if (!error) setMessageText("");
+    if (error) setSendError(t("chat.lockedNote"));
+    else setMessageText("");
   };
 
   return (
@@ -200,7 +225,16 @@ export default function ChatModal({ initialConversationId, onClose }) {
             )}
           </div>
 
-          {activeConversation && (
+          {activeConversation && !isUnlocked(activeConversation) && (
+            <p
+              className="m-0 flex items-center gap-2 p-3"
+              style={{ fontSize: "var(--text-sm)", color: "var(--text-muted)", borderTop: "var(--border-width-hairline) solid var(--border-subtle)" }}
+            >
+              <Icon name="lock" /> {t("chat.lockedNote")}
+            </p>
+          )}
+
+          {activeConversation && isUnlocked(activeConversation) && (
             <form
               onSubmit={handleSend}
               className="flex gap-2 p-3"
@@ -217,6 +251,9 @@ export default function ChatModal({ initialConversationId, onClose }) {
                 {t("chat.send")}
               </button>
             </form>
+          )}
+          {sendError && (
+            <p className="m-0 px-3 pb-3" style={{ fontSize: "var(--text-xs)", color: "var(--status-danger)" }}>{sendError}</p>
           )}
         </div>
       </div>
