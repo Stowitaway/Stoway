@@ -446,6 +446,7 @@ function App() {
                     highlightedId={highlightedId}
                     onMarkerClick={setHighlightedId}
                     onMapClick={() => setHighlightedId(null)}
+                    fitToListings={search.trim().length > 0}
                     favoriteIds={favoriteIds}
                   />
                   {mapExpanded && selectedMapListing && (
